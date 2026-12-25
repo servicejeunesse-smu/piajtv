@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;1,800&family=Special+Elite&display=swap');
+:root{--bleu:#00a5ee;--royal:#0a3fa8;--nuit:#061638;--blanc:#fff;--rouge:#d92139;--jt:'Exo 2',Verdana,sans-serif;--polar:'Special Elite','Courier New',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--jt);background:var(--nuit);color:var(--blanc);line-height:1.6}
+header,main>*,.polar>*,footer{padding-left:max(5%,calc((100% - 1100px)/2));padding-right:max(5%,calc((100% - 1100px)/2))}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px;background:var(--blanc);border-bottom:8px solid var(--royal)}
+.marque img{height:64px;display:block}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:var(--nuit);text-decoration:none;font:italic 800 1rem var(--jt);padding:8px 16px;border-radius:20px}
+nav a:hover,nav a[aria-current]{background:var(--royal);color:var(--blanc)}
+a:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
+
+/* Ouverture du JT : cercles d'antenne et titre en bandeau incliné */
+.plateau{padding-top:90px;padding-bottom:70px;background:
+ repeating-radial-gradient(circle at 85% 40%,transparent 0 46px,rgba(255,255,255,.12) 47px 49px),
+ linear-gradient(115deg,var(--nuit),var(--royal) 60%,var(--bleu))}
+h1{display:inline-block;font:italic 800 clamp(2rem,6vw,3.8rem)/1.15 var(--jt);background:var(--blanc);color:var(--royal);padding:8px 28px;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+.plateau p{font-size:1.2rem;margin-top:14px;max-width:560px}
+
+section{padding-top:48px;padding-bottom:56px}
+h2{font:italic 800 2rem var(--jt);margin-bottom:18px;border-bottom:4px solid var(--bleu);display:inline-block}
+h3{font-size:1.2rem;margin-top:14px}
+.bouton{display:table;margin-top:20px;background:var(--bleu);color:var(--nuit);padding:12px 28px;border-radius:30px;text-decoration:none;font:italic 800 1.05rem var(--jt)}
+.bouton:hover{background:var(--blanc)}
+
+.films{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+.ecran{position:relative;aspect-ratio:16/9;background:#000;border:3px solid var(--bleu);border-radius:12px;overflow:hidden}
+.ecran iframe,.ecran video{width:100%;height:100%;border:0}
+.ecran span{position:absolute;inset:0;display:grid;place-items:center}
+.sommaire{list-style:none}
+.sommaire li{padding:16px 0;border-bottom:1px solid var(--royal)}
+.sommaire time{color:var(--bleu);font-weight:600}
+
+/* Polar : lumière de stores, machine à écrire, dossiers d'enquête */
+.polar{background:repeating-linear-gradient(-18deg,transparent 0 34px,rgba(120,165,255,.09) 34px 58px),#030a1c}
+.polar .plateau{background:none}
+.polar h1{font:clamp(2rem,6vw,3.6rem)/1.2 var(--polar);background:none;color:var(--blanc);padding:0;clip-path:none;border-bottom:5px solid var(--rouge)}
+.polar h2,.polar h3{font-family:var(--polar);font-style:normal;font-weight:400}
+.polar h2{border-color:var(--rouge)}
+.polar article{background:#dfe8f7;color:var(--nuit);padding:14px 14px 20px;border-top:10px solid var(--royal);box-shadow:8px 8px 0 #000;font-family:var(--polar)}
+.polar .ecran{border-color:#000;border-radius:0;color:var(--blanc)}
+
+footer{padding-top:24px;padding-bottom:24px;background:var(--royal);font:italic 800 1.1rem var(--jt)}
