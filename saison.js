@@ -25,9 +25,9 @@ function afficher() {
         <h3>${ep.titre}</h3>
         <p class="resume">${ep.resume}</p>
       </div>`;
-    carte.querySelector('button').dataset.video = ep.video;
+    carte.dataset.video = ep.video; // toute la carte ouvre la vidéo
     if (ep.image) carte.querySelector('.image').style.backgroundImage = `url("${ep.image}")`;
-    carte.querySelector('button').addEventListener('click', () => {
+    carte.addEventListener('click', () => {
       liste.querySelectorAll('article').forEach(a => a.classList.toggle('actif', a === carte));
     });
     return carte;
