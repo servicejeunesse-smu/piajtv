@@ -41,3 +41,16 @@ h3{font-size:1.2rem;margin-top:14px}
 .polar .ecran{border-color:#000;border-radius:0;color:var(--blanc)}
 
 footer{padding-top:24px;padding-bottom:24px;background:var(--royal);font:italic 800 1.1rem var(--jt)}
+
+/* Vignettes cliquables et lecteur grand écran */
+button.ecran{display:block;width:100%;padding:0;cursor:pointer;color:var(--blanc);font:inherit}
+button.ecran::after{content:"▶ Agrandir";position:absolute;right:10px;bottom:10px;background:var(--bleu);color:var(--nuit);padding:2px 12px;font-weight:600}
+button.ecran:hover{border-color:var(--blanc)}
+#lecteur{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;padding:16px;background:#000;color:var(--blanc)}
+#lecteur[open]{display:flex;flex-direction:column;gap:12px}
+#lecteur .barre{display:flex;justify-content:space-between;align-items:center;gap:16px}
+#lecteur h2{margin:0;font-size:1.4rem}
+#lecteur button{background:var(--blanc);color:#000;border:0;padding:8px 18px;cursor:pointer;font:600 1rem var(--jt)}
+#lecteur .zone{flex:1;min-height:0;display:grid;place-items:center;grid-template:100%/100%}
+#lecteur iframe,#lecteur video{width:100%;height:100%;border:0}
+#lecteur p{justify-self:center}
