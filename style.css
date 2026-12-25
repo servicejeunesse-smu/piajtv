@@ -2,7 +2,7 @@
 :root{--bleu:#00a5ee;--royal:#0a3fa8;--nuit:#061638;--blanc:#fff;--rouge:#d92139;--jt:'Exo 2',Verdana,sans-serif;--polar:'Special Elite','Courier New',monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--jt);background:var(--nuit);color:var(--blanc);line-height:1.6}
-header,main>*,.polar>*,footer{padding-left:max(5%,calc((100% - 1100px)/2));padding-right:max(5%,calc((100% - 1100px)/2))}
+header,main>*,.polar>*,footer{padding-left:max(5%,calc((20% - 1100px)/2));padding-right:max(5%,calc((20% - 1100px)/2))}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px;background:var(--blanc);border-bottom:8px solid var(--royal)}
 .marque img{height:64px;display:block}
 nav{display:flex;flex-wrap:wrap;gap:6px}
