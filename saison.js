@@ -1,0 +1,44 @@
+// Tes épisodes : complète les champs entre guillemets.
+// image : ex. "images/e1.jpg"   video : lien YouTube ou "videos/e1.mp4"   note : ex. "8,5"
+const saisons = {
+  "Saison 1": [
+    { titre: "Temps mort", duree: "", note: "", image: "", video: "", resume: "Résumé de l’épisode à écrire." },
+    { titre: "Écran noir", duree: "", note: "", image: "", video: "", resume: "Résumé de l’épisode à écrire." }
+  ]
+};
+
+const choix = document.getElementById('saison');
+const liste = document.getElementById('episodes');
+
+for (const nom in saisons) choix.add(new Option(nom + ' (' + saisons[nom].length + ' épisodes)', nom));
+
+function afficher() {
+  liste.replaceChildren(...saisons[choix.value].map((ep, i) => {
+    const carte = document.createElement('article');
+    carte.innerHTML = `
+      <button type="button" class="vignette" aria-label="Regarder l’épisode ${i + 1}">
+        <span class="image"></span><b>${i + 1}</b>
+        <span class="duree">${ep.duree || '-- min'}</span><span class="encours">En cours</span>
+      </button>
+      <div class="infos">
+        <p class="ligne"><strong>E${String(i + 1).padStart(2, '0')}</strong> ${ep.duree}<span class="note">${ep.note || '--'} /10</span></p>
+        <h3>${ep.titre}</h3>
+        <p class="resume">${ep.resume}</p>
+      </div>`;
+    carte.querySelector('button').dataset.video = ep.video;
+    if (ep.image) carte.querySelector('.image').style.backgroundImage = `url("${ep.image}")`;
+    carte.querySelector('button').addEventListener('click', () => {
+      liste.querySelectorAll('article').forEach(a => a.classList.toggle('actif', a === carte));
+    });
+    return carte;
+  }));
+}
+choix.addEventListener('change', afficher);
+afficher();
+
+document.getElementById('antispoil').addEventListener('change', e => liste.classList.toggle('flou', e.target.checked));
+
+document.querySelectorAll('[data-vue]').forEach(bouton => bouton.addEventListener('click', () => {
+  liste.classList.toggle('grille', bouton.dataset.vue === 'grille');
+  document.querySelectorAll('[data-vue]').forEach(b => b.setAttribute('aria-pressed', b === bouton));
+}));
