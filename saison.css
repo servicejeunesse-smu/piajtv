@@ -1,0 +1,31 @@
+.saisons{background:#0e0f13;padding-top:32px;padding-bottom:48px}
+.cadre{background:#17191f;border:1px solid #2a2e38;border-radius:24px;padding:24px}
+.cadre h1{font-size:1.6rem;display:block;background:none;color:#fff;padding:0;clip-path:none;margin-bottom:16px}
+.outils{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}
+.outils select,.outils label,.vues{background:#21242c;color:#fff;border:1px solid #333845;border-radius:14px;padding:10px 14px;font:600 .95rem var(--jt)}
+.outils label{margin-left:auto;cursor:pointer}
+.vues{padding:4px}
+.vues button{background:none;color:#aab;border:0;border-radius:10px;padding:7px 16px;font:inherit;cursor:pointer}
+.vues button[aria-pressed=true]{background:var(--royal);color:#fff}
+#episodes{display:grid;gap:12px}
+#episodes article{position:relative;display:grid;grid-template-columns:minmax(0,324px) 1fr;gap:24px;align-items:center;background:#1d1f26;border:1px solid #2a2e38;border-radius:22px;padding:10px}
+#episodes article:hover,#episodes article.actif{border-color:var(--bleu);background:#152238}
+.vignette{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;overflow:hidden;background:none;color:#fff;cursor:pointer;font:600 .85rem var(--jt)}
+.vignette .image,.vignette b,.vignette .duree,.vignette .encours{position:absolute}
+.vignette .image{inset:0;background:linear-gradient(135deg,#1b3566,#05070d) center/cover}
+.vignette b{left:14px;bottom:8px;font-size:3rem;line-height:1;text-shadow:0 2px 8px #000}
+.vignette .duree,.vignette .encours{top:10px;background:#000b;padding:3px 10px;border-radius:12px}
+.vignette .duree{right:10px}
+.vignette .encours{left:10px;background:var(--royal);display:none}
+.actif .encours{display:block!important}
+.infos{color:#b4b8c4;padding-right:14px}
+.infos h3{color:#fff;margin:4px 0}
+.ligne{display:flex;gap:10px}
+.ligne strong{color:var(--bleu)}
+.note{margin-left:auto;background:#0f8a5f;color:#fff;border-radius:10px;padding:0 10px;font-weight:600}
+.resume{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#episodes.flou .image,#episodes.flou .resume{filter:blur(7px)}
+#episodes.grille{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+#episodes.grille article{display:block}
+#episodes.grille .infos{padding:8px}
+@media (max-width:700px){#episodes article{display:block}.infos{padding:8px}.outils label{margin-left:0}}
