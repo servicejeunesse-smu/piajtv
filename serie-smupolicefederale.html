@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saisons et épisodes | PIAJTV</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="saison.css">
+<link rel="stylesheet" href="serie-saison.css">
 </head>
 <body>
-<header>
-  <a class="marque" href="index.html"><img src="logo.jpg" alt="PIAJTV, l’actu pour la jeunesse"></a>
-  <nav><a href="index.html">Accueil</a><a href="journaux.html">Les journaux</a><a href="courts-metrages.html">Courts-métrages</a><a href="serie-smupolicefederale.html">Série</a><a href="equipe.html">La rédaction</a></nav>
-</header>
+<script src="nav.js"></script>
 <main>
-<div class="plateau"><div class="synthe"><h1>Saint Martin d'Uriage : Police Fédérale</h1><p>Tous les épisodes, saison par saison.</p></div></div>
+<div class="plateau"><div class="synthe"><h1>SMU : Police fédérale</h1><p>Tous les épisodes, saison par saison.</p></div></div>
 <div class="saisons">
+<div class="distribution">
+  <h2>La distribution</h2>
+  <ul id="acteurs"></ul>
+</div>
 <div class="cadre">
   <div class="outils">
     <select id="saison" aria-label="Saison"></select>
@@ -25,8 +26,9 @@
 </div>
 </div>
 </main>
-<footer>PIAJTV</footer>
-<script src="script2.js"></script>
-<script src="saison.js"></script>
+<script src="footer.js"></script>
+<script src="serie-script.js"></script>
+<script src="serie-acteurs.js"></script>
+<script src="serie-saison.js"></script>
 </body>
 </html>
