@@ -48,3 +48,35 @@ lecteur.querySelector('button').addEventListener('click', () => lecteur.close())
 lecteur.addEventListener('click', e => { if (e.target === lecteur) lecteur.close(); });
 // Vider la zone arrête la vidéo, y compris avec la touche Échap
 lecteur.addEventListener('close', () => zone.replaceChildren());
+
+// Aperçu automatique sur les vignettes, avant le clic
+document.querySelectorAll('button.ecran').forEach(ecran => {
+  const source = ecran.dataset.video;
+  const image = ecran.dataset.image; // facultatif : data-image="jt/juillet2026.jpg"
+  if (!source && !image) return;
+
+  let apercu;
+  const youtube = source && source.match(/(?:youtu\.be\/|[?&]v=|shorts\/|youtube\.com\/embed\/)([\w-]{11})/);
+  if (image || youtube) {
+    apercu = document.createElement('img');
+    apercu.src = image || `https://img.youtube.com/vi/${youtube[1]}/hqdefault.jpg`;
+    apercu.alt = '';
+    apercu.style.objectFit = 'cover';
+  } else {
+    apercu = creerVideo(source, 'Aperçu');
+    if (apercu.tagName === 'VIDEO') {
+      apercu.autoplay = false;
+      apercu.controls = false;
+      apercu.preload = 'metadata';
+      apercu.src += '#t=1'; // image prise à 1 seconde
+    } else {
+      apercu.allow = '';
+      apercu.loading = 'lazy';
+    }
+  }
+  apercu.tabIndex = -1;
+  // le clic traverse l'aperçu et ouvre le grand écran
+  Object.assign(apercu.style, { width: '100%', height: '100%', border: '0', pointerEvents: 'none' });
+  ecran.setAttribute('aria-label', 'Regarder : ' + ecran.closest('article').querySelector('h3').textContent);
+  ecran.replaceChildren(apercu);
+});
