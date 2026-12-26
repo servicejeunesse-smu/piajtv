@@ -9,7 +9,7 @@ const distribution = [
   { acteur: "Okan YILDIZ", role: "Régis Dupuis", fonction: "Agent special", photo: "smu-police-federale/_OkanYILDIZ.png" },
   { acteur: "Cem YILDIZ", role: "Damien Kessler", fonction: "", photo: "smu-police-federale/_CemYILDIZ.png" },
   { acteur: "Clement HENOT", role: "Yvan Lecomte", fonction: "", photo: "smu-police-federale/_ClementHENOT.png" },
-  { acteur: "Matheo MILESI", role: "Axel Vallet", fonction: "", photo: "smu-police-federale/_MatheoMILESI.png" },
+  { acteur: "Matheo MILESI", role: "Axel Vallet", fonction: "", photo: "smu-police-federale/_MatheoMILESI.png" }
 ];
 
 document.getElementById('acteurs').replaceChildren(...distribution.map(p => {
