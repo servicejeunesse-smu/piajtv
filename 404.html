@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable | PIAJTV</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;1,800&family=Special+Elite&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:flex;flex-direction:column;font-family:'Exo 2',Verdana,sans-serif;color:#fff;text-align:center;
+    background:repeating-linear-gradient(-18deg,transparent 0 34px,rgba(120,165,255,.09) 34px 58px),#030a1c}
+  header{background:#fff;border-bottom:8px solid #0a3fa8;padding:14px}
+  header img{height:64px}
+  main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:40px 20px}
+  .code{font:clamp(6rem,25vw,13rem)/1 'Special Elite','Courier New',monospace;border-bottom:8px solid #d92139}
+  h1{font:400 clamp(1.8rem,5vw,3rem) 'Special Elite','Courier New',monospace}
+  a.bouton{background:#00a5ee;color:#061638;padding:12px 30px;border-radius:30px;text-decoration:none;font-style:italic;font-weight:800}
+  a.bouton:hover{background:#fff}
+  footer{background:#0a3fa8;padding:20px;font-style:italic;font-weight:800}
+  body.jt{background:repeating-radial-gradient(circle at 50% 45%,transparent 0 56px,rgba(255,255,255,.1) 57px 59px),linear-gradient(115deg,#061638,#0a3fa8 60%,#00a5ee)}
+  .jt .code{font:italic 800 clamp(6rem,25vw,13rem)/1 'Exo 2',Verdana,sans-serif;border:0;text-shadow:8px 8px 0 #061638}
+  .jt h1{font:italic 800 clamp(1.6rem,5vw,3rem) 'Exo 2',Verdana,sans-serif;background:#fff;color:#0a3fa8;padding:8px 36px;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+  .jt footer{background:#061638}
+</style>
+</head>
+<body>
+<header><a class="accueil" href="/"><img id="logo" src="logo.jpg" alt="PIAJTV"></a></header>
+<main>
+  <p class="code">404</p>
+  <h1>Dossier introuvable</h1>
+  <p>La page recherchée a disparu. L’enquête est ouverte.</p>
+  <a class="bouton accueil" href="index.html">Retour à l’accueil</a>
+</main>
+<footer>PIAJTV</footer>
+<script>
+  // Trouve la racine du site, que l'adresse contienne ou non le nom du dépôt GitHub
+  const depot = location.pathname.split('/')[1];
+  if (depot) {
+    const test = new Image();
+    test.onload = () => {
+      document.getElementById('logo').src = test.src;
+      document.querySelectorAll('.accueil').forEach(a => a.href = '/' + depot + '/');
+    };
+    test.src = '/' + depot + '/logo.jpg';
+  }
+</script>
+<script>
+  // Une ouverture sur deux : journal télévisé, puis court-métrage
+  let version = 'jt';
+  try {
+    if (localStorage.getItem('piajtv404') === 'jt') version = 'polar';
+    localStorage.setItem('piajtv404', version);
+  } catch (e) {} // stockage bloqué : on affiche la version JT
+  if (version === 'jt') {
+    document.body.className = 'jt';
+    document.querySelector('h1').textContent = 'Antenne interrompue';
+    document.querySelector('h1 + p').textContent = 'La page demandée n’est pas au sommaire de ce journal.';
+    document.querySelector('.bouton').textContent = 'Retour au journal';
+  }
+</script>
+</body>
+</html>
