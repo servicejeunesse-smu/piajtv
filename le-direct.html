@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Direct | PIAJTV</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .antenne{position:relative;aspect-ratio:16/9;max-height:75vh;width:100%;background:#000;margin:auto}
+  .antenne video{width:100%;height:100%;pointer-events:none}
+  #noir{position:absolute;inset:0;background:#000}
+  #son{position:absolute;right:16px;bottom:16px;margin:0;border:0;cursor:pointer;z-index:1}
+  [hidden]{display:none!important}
+  main section{text-align:center}
+</style>
+</head>
+<body>
+<script src="nav.js"></script>
+<main>
+<section>
+  <h2>Le Direct</h2>
+  <div class="antenne">
+    <video id="direct" playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
+    <div id="noir"></div>
+    <button type="button" id="son" class="bouton" hidden>Activer le son</button>
+  </div>
+  <p id="message" role="status"></p>
+</section>
+</main>
+<script src="footer.js"></script>
+<script src="direct.js"></script>
+</body>
+</html>
