@@ -1,10 +1,15 @@
 // La distribution : mets le vrai nom de chaque acteur dans "acteur"
 // photo : ex. "images/acteur1.jpg" (facultatif)
 const distribution = [
-  { acteur: "Prénom Nom", role: "Nathanael Fontanel", fonction: "Commandant", photo: "" },
-  { acteur: "Prénom Nom", role: "Hugo Boudiaf", fonction: "Lieutenant", photo: "" },
-  { acteur: "Prénom Nom", role: "Sébastien Pelletier", fonction: "Capitaine", photo: "" },
-  { acteur: "Prénom Nom", role: "Régis Dupuis", fonction: "Agent spécial", photo: "" }
+  { acteur: "Xavier FINI", role: "Gabriel Arnaud", fonction: "Commissaire", photo: "smu-police-federale/_XavierFINI.png" },
+  { acteur: "Johanne MARGUET-SCHWEITZER", role: "Camille ROY", fonction: "Procureure", photo: "smu-police-federale/_JohanneMARGUETSCHWEITZER.png" },
+  { acteur: "Ennio ARIZZI", role: "Nathanael Fontanel", fonction: "Commandant", photo: "smu-police-federale/_EnnioARIZZI.png" },
+  { acteur: "Jack FINANCE", role: "Hugo Boudiaf", fonction: "Lieutenant", photo: "smu-police-federale/_JackFINANCE.png" },
+  { acteur: "Noam DIATTA", role: "Sébastien Pelletier", fonction: "Capitaine", photo: "smu-police-federale/_NoamDIATTA.png" },
+  { acteur: "Okan YILDIZ", role: "Régis Dupuis", fonction: "Agent spécial", photo: "smu-police-federale/_OkanYILDIZ.png" },
+  { acteur: "Cem YILDIZ", role: "Damien Kessler", fonction: "", photo: "smu-police-federale/_CemYILDIZ.png" },
+  { acteur: "Clément HENOT", role: "Yvan Lecomte", fonction: "", photo: "smu-police-federale/_ClementHENOT.png" },
+  { acteur: "Mathéo MILESI", role: "Axel Vallet", fonction: "", photo: "smu-police-federale/_MatheoMILESI.png" },
 ];
 
 document.getElementById('acteurs').replaceChildren(...distribution.map(p => {
