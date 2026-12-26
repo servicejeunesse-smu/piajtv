@@ -2,7 +2,7 @@
 // image : ex. "images/e1.jpg"   video : lien YouTube ou "videos/e1.mp4"   note : ex. "8,5"
 const saisons = {
   "Saison 1": [
-    { titre: "Temps mort", duree: "14min", note: "", image: "smu-police-federale/SMU Police Fédérale.jpg", video: "smu-police-federale/smu_police_fédérale_episode1.mp4", resume: "Résumé de l’épisode à venir." },
+    { titre: "Temps mort", duree: "14min", note: "", image: "smu-police-federale/serie-smupolicefederale.jpg", video: "https://mega.nz/file/9chGmTgZ#Z_Wv86qWED7-cAbphmQYQBd-Fcc6D1fXO0-qB7d86Bg", resume: "Résumé de l’épisode à venir." },
     { titre: "Écran noir", duree: "", note: "", image: "", video: "", resume: "Réalisation en cours." }
   ]
 };
