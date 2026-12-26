@@ -40,7 +40,12 @@ document.addEventListener('click', e => {
   if (!bouton) return;
   const titre = bouton.closest('article').querySelector('h3').textContent;
   lecteur.querySelector('h2').textContent = titre;
-  zone.replaceChildren(creerVideo(bouton.dataset.video, titre));
+  const media = creerVideo(bouton.dataset.video, titre);
+  // MEGA : l'option !1a, placée après la clé, lance la lecture automatiquement
+  if (media.tagName === 'IFRAME' && /mega\.nz\/embed\/.+#/.test(media.src) && !media.src.includes('!1a')) {
+    media.src += '!1a';
+  }
+  zone.replaceChildren(media);
   lecteur.showModal();
 });
 
