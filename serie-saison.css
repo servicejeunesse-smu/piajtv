@@ -1,5 +1,5 @@
 .saisons{background:#0e0f13;padding-top:32px;padding-bottom:48px}
-main>.saisons{padding-left:max(5%,calc((20% - 1100px)/2));padding-right:max(5%,calc((20% - 1100px)/2))}
+main>.saisons{padding-left:max(5%,calc((100% - 1100px)/2));padding-right:max(5%,calc((100% - 1100px)/2))}
 .cadre{background:#17191f;border:1px solid #2a2e38;border-radius:24px;padding:24px}
 .cadre h1{font-size:1.6rem;display:block;background:none;color:#fff;padding:0;clip-path:none;margin-bottom:16px}
 .outils{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}
@@ -31,3 +31,25 @@ main>.saisons{padding-left:max(5%,calc((20% - 1100px)/2));padding-right:max(5%,c
 #episodes.grille .infos{padding:8px}
 @media (max-width:700px){#episodes article{display:block}.infos{padding:8px}.outils label{margin-left:0}}
 #episodes article{cursor:pointer}
+.outils .vues:last-child{margin-left:auto}
+.outils label+.vues{margin-left:0!important}
+
+/* Distribution (serie3) */
+.distribution{margin-bottom:24px}
+#acteurs{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+#acteurs li{background:#1d1f26;border:1px solid #2a2e38;border-radius:18px;padding:16px;text-align:center;color:#b4b8c4}
+#acteurs h3{color:#fff;margin:10px 0 4px}
+#acteurs strong{color:var(--bleu)}
+.portrait{display:block;width:96px;height:96px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#1b3566,#05070d) center/cover}
+#acteurs h3{font-size:1.5rem;font-weight:800;line-height:1.2}
+#acteurs p{font-size:.9rem}
+/* Distribution sans cadre */
+.distribution h2{color:#fff}
+#acteurs li{background:none;border:0;border-radius:0;padding:8px}
+/* Distribution en grand */
+.distribution{padding:24px 0 48px}
+.distribution h2{font-size:2.6rem;margin-bottom:28px}
+#acteurs{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+.portrait{width:100%;height:auto;aspect-ratio:3/4;border-radius:18px}
+#acteurs h3{font-size:2rem;margin-top:16px}
+#acteurs p{font-size:1.15rem}
