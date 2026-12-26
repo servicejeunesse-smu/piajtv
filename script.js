@@ -5,35 +5,43 @@ lecteur.innerHTML = '<div class="barre"><h2></h2><button type="button">Fermer �
 document.body.append(lecteur);
 const zone = lecteur.querySelector('.zone');
 
+// Accepte : un fichier vidéo, un lien YouTube ou MEGA, un lien d'intégration ou un code <iframe>
 function creerVideo(source, titre) {
   if (!source) {
     const p = document.createElement('p');
     p.textContent = 'Vidéo à venir';
     return p;
   }
-  const youtube = source.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/);
-  if (youtube) {
-    const cadre = document.createElement('iframe');
-    cadre.src = 'https://www.youtube.com/embed/' + youtube[1] + '?autoplay=1';
-    cadre.title = titre;
-    cadre.allow = 'autoplay; fullscreen; encrypted-media';
-    cadre.allowFullscreen = true;
-    return cadre;
+  let adresse = source.trim();
+  const code = adresse.match(/<iframe[^>]*\ssrc=["']([^"']+)["']/i);
+  if (code) adresse = code[1];
+
+  if (!code && /\.(mp4|webm|ogv)(\?.*)?$/i.test(adresse)) {
+    const video = document.createElement('video');
+    video.src = adresse;
+    video.controls = true;
+    video.autoplay = true;
+    return video;
   }
-  const video = document.createElement('video');
-  video.src = source;
-  video.controls = true;
-  video.autoplay = true;
-  return video;
+  const youtube = adresse.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+  if (youtube) adresse = 'https://www.youtube.com/embed/' + youtube[1] + '?autoplay=1';
+  adresse = adresse.replace('mega.nz/file/', 'mega.nz/embed/'); // lien de partage MEGA
+
+  const cadre = document.createElement('iframe');
+  cadre.src = adresse;
+  cadre.title = titre;
+  cadre.allow = 'autoplay; fullscreen; encrypted-media';
+  cadre.allowFullscreen = true;
+  return cadre;
 }
 
-document.querySelectorAll('.ecran').forEach(ecran => {
-  ecran.addEventListener('click', () => {
-    const titre = ecran.closest('article').querySelector('h3').textContent;
-    lecteur.querySelector('h2').textContent = titre;
-    zone.replaceChildren(creerVideo(ecran.dataset.video, titre));
-    lecteur.showModal();
-  });
+document.addEventListener('click', e => {
+  const bouton = e.target.closest('[data-video]');
+  if (!bouton) return;
+  const titre = bouton.closest('article').querySelector('h3').textContent;
+  lecteur.querySelector('h2').textContent = titre;
+  zone.replaceChildren(creerVideo(bouton.dataset.video, titre));
+  lecteur.showModal();
 });
 
 lecteur.querySelector('button').addEventListener('click', () => lecteur.close());
