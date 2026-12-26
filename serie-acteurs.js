@@ -6,10 +6,10 @@ const distribution = [
   { acteur: "Ennio ARIZZI", role: "Nathanael Fontanel", fonction: "Commandant", photo: "smu-police-federale/_EnnioARIZZI.png" },
   { acteur: "Jack FINANCE", role: "Hugo Boudiaf", fonction: "Lieutenant", photo: "smu-police-federale/_JackFINANCE.png" },
   { acteur: "Noam DIATTA", role: "Sébastien Pelletier", fonction: "Capitaine", photo: "smu-police-federale/_NoamDIATTA.png" },
-  { acteur: "Okan YILDIZ", role: "Régis Dupuis", fonction: "Agent spécial", photo: "smu-police-federale/_OkanYILDIZ.png" },
+  { acteur: "Okan YILDIZ", role: "Régis Dupuis", fonction: "Agent special", photo: "smu-police-federale/_OkanYILDIZ.png" },
   { acteur: "Cem YILDIZ", role: "Damien Kessler", fonction: "", photo: "smu-police-federale/_CemYILDIZ.png" },
-  { acteur: "Clément HENOT", role: "Yvan Lecomte", fonction: "", photo: "smu-police-federale/_ClementHENOT.png" },
-  { acteur: "Mathéo MILESI", role: "Axel Vallet", fonction: "", photo: "smu-police-federale/_MatheoMILESI.png" },
+  { acteur: "Clement HENOT", role: "Yvan Lecomte", fonction: "", photo: "smu-police-federale/_ClementHENOT.png" },
+  { acteur: "Matheo MILESI", role: "Axel Vallet", fonction: "", photo: "smu-police-federale/_MatheoMILESI.png" },
 ];
 
 document.getElementById('acteurs').replaceChildren(...distribution.map(p => {
