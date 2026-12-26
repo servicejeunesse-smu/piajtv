@@ -1,5 +1,5 @@
 .saisons{background:#0e0f13;padding-top:32px;padding-bottom:48px}
-main>.saisons{padding-left:max(5%,calc((100% - 1100px)/2));padding-right:max(5%,calc((100% - 1100px)/2))}
+main>.saisons{padding-left:max(5%,calc((20% - 1100px)/2));padding-right:max(5%,calc((20% - 1100px)/2))}
 .cadre{background:#17191f;border:1px solid #2a2e38;border-radius:24px;padding:24px}
 .cadre h1{font-size:1.6rem;display:block;background:none;color:#fff;padding:0;clip-path:none;margin-bottom:16px}
 .outils{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}
