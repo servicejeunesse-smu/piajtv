@@ -12,7 +12,12 @@
   #son{position:absolute;right:16px;bottom:16px;margin:0;border:0;cursor:pointer;z-index:1}
   [hidden]{display:none!important}
   main section{text-align:center}
-  .logo-antenne{position:absolute;top:2.3%;right:1.6%;width:10.9%;z-index:1;pointer-events:none}
+  .logo-antenne{position:absolute;top:2.6%;right:1.8%;width:10.9%;z-index:1;pointer-events:none}
+  .scene{position:relative}
+  #agrandir{margin:16px auto 0;border:0;cursor:pointer}
+  .scene.plein{position:fixed;inset:0;z-index:100;display:grid;place-content:center;background:#000}
+  .scene.plein .antenne{width:100vw;width:min(100vw,177.78vh);max-height:none}
+  .scene.plein #agrandir{position:fixed;left:16px;bottom:16px;margin:0;z-index:2;opacity:.75}
 </style>
 </head>
 <body>
@@ -20,16 +25,38 @@
 <main>
 <section>
   <h2>Le Direct</h2>
+  <div class="scene">
   <div class="antenne">
     <video id="direct" playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
     <div id="noir"></div>
     <img class="logo-antenne" src="logo-direct.png" alt="Service jeunesse de Saint-Martin-d’Uriage">
     <button type="button" id="son" class="bouton" hidden>Activer le son</button>
   </div>
+    <button type="button" id="agrandir" class="bouton">⛶ Plein écran</button>
+  </div>
   <p id="message" role="status"></p>
 </section>
 </main>
 <script src="footer.js"></script>
 <script src="direct.js"></script>
+<script>
+// Plein écran : toute la scène est agrandie, le logo reste sur la vidéo
+(() => {
+  const scene = document.querySelector('.scene');
+  const bouton = document.getElementById('agrandir');
+  function regler(plein) {
+    scene.classList.toggle('plein', plein);
+    bouton.textContent = plein ? 'Fermer ✕' : '⛶ Plein écran';
+  }
+  bouton.addEventListener('click', () => {
+    const plein = !scene.classList.contains('plein');
+    regler(plein);
+    if (plein) scene.requestFullscreen?.().catch(() => {}); // sinon, la scène remplit la fenêtre
+    else if (document.fullscreenElement) document.exitFullscreen();
+  });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) regler(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') regler(false); });
+})();
+</script>
 </body>
 </html>
