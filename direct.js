@@ -7,6 +7,7 @@ const PROGRAMME = [
   { titre: "Saint Martin d'Uriage: Police Fédérale Ep1", image: "smu-police-federale/serie-smupolicefederale.jpg", lien: "https://mega.nz/file/9chGmTgZ#Z_Wv86qWED7-cAbphmQYQBd-Fcc6D1fXO0-qB7d86Bg", duree: "13:31" }, // Série ep1
   { titre: "Crime au bout du monde", image: "court-metrages/crimeauboutdumonde.jpg", lien: "https://mega.nz/file/8YZFhTaY#6rCELu9hG7BRlA9F-NLpzXWKKQ1Ioetzx3qMqyGJ280", duree: "12:55" }, //Crime bout du monde
 ];
+
 const PAUSE = 3; // secondes de noir entre deux vidéos
 // ====================================================================================
 
@@ -41,10 +42,46 @@ function preparer(lien) {
   return cache.get(lien);
 }
 
+// Ordre aléatoire : nouveau à chaque tour, identique chez tous les visiteurs
+const ORIGINE = [...programme];
+let cycleActuel = null;
+
+function ordre(cycle) {
+  // avec 1 ou 2 vidéos, seule l'alternance évite les répétitions
+  if (ORIGINE.length < 3) return [...ORIGINE];
+  const liste = melanger(cycle);
+  // pas la même vidéo à la fin d'un tour et au début du suivant
+  if (liste[0] === melanger(cycle - 1).at(-1)) [liste[0], liste[1]] = [liste[1], liste[0]];
+  return liste;
+}
+
+function melanger(cycle) {
+  let graine = (cycle * 2654435761) >>> 0;
+  const hasard = () => { // générateur pseudo-aléatoire basé sur le numéro du tour
+    graine = (graine + 0x6D2B79F5) >>> 0;
+    let x = Math.imul(graine ^ (graine >>> 15), graine | 1);
+    x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+  const liste = [...ORIGINE];
+  for (let i = liste.length - 1; i > 0; i--) {
+    const j = Math.floor(hasard() * (i + 1));
+    [liste[i], liste[j]] = [liste[j], liste[i]];
+  }
+  return liste;
+}
+
 // Ce qui doit être à l'antenne à cet instant précis
 function antenne() {
-  const total = programme.reduce((s, v) => s + v.duree + PAUSE, 0);
-  let t = ((Date.now() - DEPART) / 1000) % total;
+  const total = ORIGINE.reduce((s, v) => s + v.duree + PAUSE, 0);
+  const ecoule = (Date.now() - DEPART) / 1000;
+  const cycle = Math.floor(ecoule / total);
+  if (cycle !== cycleActuel) { // nouveau tour : on mélange
+    cycleActuel = cycle;
+    programme.splice(0, programme.length, ...ordre(cycle));
+    actuelle = -1;
+  }
+  let t = ecoule % total;
   for (let i = 0; i < programme.length; i++) {
     if (t < programme[i].duree + PAUSE) return { i, t };
     t -= programme[i].duree + PAUSE;
