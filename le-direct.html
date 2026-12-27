@@ -12,12 +12,21 @@
   #son{position:absolute;right:16px;bottom:16px;margin:0;border:0;cursor:pointer;z-index:1}
   [hidden]{display:none!important}
   main section{text-align:center}
-  .logo-antenne{position:absolute;top:2.6%;right:1.8%;width:10.9%;z-index:1;pointer-events:none}
+  .logo-antenne{position:absolute;top:2%;right:1.3%;width:10.9%;z-index:1;pointer-events:none}
   .scene{position:relative}
   #agrandir{margin:16px auto 0;border:0;cursor:pointer}
   .scene.plein{position:fixed;inset:0;z-index:100;display:grid;place-content:center;background:#000}
   .scene.plein .antenne{width:100vw;width:min(100vw,177.78vh);max-height:none}
   .scene.plein #agrandir{position:fixed;left:16px;bottom:16px;margin:0;z-index:2;opacity:.75}
+  .grille-direct{max-width:960px;margin:24px auto 0;text-align:left;display:grid;grid-template-columns:2fr 1fr;gap:16px}
+  .grille-direct>div{background:#0b2456;border-top:6px solid var(--bleu);padding:14px 18px;border-radius:10px}
+  .grille-direct small{display:block;color:var(--bleu);font-weight:600}
+  .grille-direct strong{display:block;font-size:1.3rem}
+  .barre-direct{height:10px;margin:10px 0 6px;background:#030a1c;border-radius:10px;overflow:hidden}
+  #avancement{height:100%;width:0;background:var(--bleu)}
+  .horaires{display:flex;justify-content:space-between;font-size:.9rem;opacity:.8}
+  .vignette-direct{display:block;width:100%;max-width:320px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:8px 0}
+  @media (max-width:600px){.grille-direct{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -32,9 +41,25 @@
     <img class="logo-antenne" src="logo-direct.png" alt="Service jeunesse de Saint-Martin-d’Uriage">
     <button type="button" id="son" class="bouton" hidden>Activer le son</button>
   </div>
-    <button type="button" id="agrandir" class="bouton">⛶ Plein écran</button>
+  <button type="button" id="agrandir" class="bouton">⛶ Plein écran</button>
+  </div>
+  <div class="grille-direct" id="grille-direct" hidden>
+    <div>
+      <small>En ce moment</small>
+      <img class="vignette-direct" id="image-actuelle" alt="" hidden>
+      <strong id="titre-actuel"></strong>
+      <div class="barre-direct" role="progressbar" aria-label="Avancement du programme" aria-valuemin="0" aria-valuemax="100"><div id="avancement"></div></div>
+      <div class="horaires"><span id="debut"></span><span id="reste"></span><span id="fin"></span></div>
+    </div>
+    <div>
+      <small>À suivre</small>
+      <img class="vignette-direct" id="image-suivante" alt="" hidden>
+      <strong id="titre-suivant"></strong>
+      <span id="heure-suivant"></span>
+    </div>
   </div>
   <p id="message" role="status"></p>
+  <p id="attente">La connexion au direct peut prendre un peu de temps. Merci de patienter sans recharger la page.</p>
 </section>
 </main>
 <script src="footer.js"></script>
@@ -56,6 +81,51 @@
   });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) regler(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') regler(false); });
+})();
+</script>
+<script>
+// Le message disparaît dès que la vidéo démarre
+document.getElementById('direct').addEventListener('playing', () => { document.getElementById('attente').hidden = true; });
+</script>
+<script>
+// Programme du Direct : lit la grille définie dans direct.js
+(() => {
+  const $ = id => document.getElementById(id);
+  const heure = ms => new Date(ms).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  const titre = i => PROGRAMME.find(v => v.lien === programme[i].lien)?.titre || `Programme ${i + 1}`;
+
+  // image facultative : affichée seulement si elle se charge
+  function montrerImage(balise, i) {
+    const source = PROGRAMME.find(v => v.lien === programme[i].lien)?.image || '';
+    if (balise.dataset.source === source) return;
+    balise.dataset.source = source;
+    balise.hidden = true;
+    balise.onload = () => balise.hidden = false;
+    if (source) balise.src = source;
+    else balise.removeAttribute('src');
+  }
+
+  function actualiser() {
+    if (!programme.length) return;
+    const { i, t } = antenne();
+    const duree = programme[i].duree;
+    const part = Math.min(100, t / duree * 100);
+    const debut = Date.now() - t * 1000;
+    const suivant = debut + (duree + PAUSE) * 1000;
+    $('grille-direct').hidden = false;
+    $('titre-actuel').textContent = titre(i);
+    montrerImage($('image-actuelle'), i);
+    montrerImage($('image-suivante'), (i + 1) % programme.length);
+    $('avancement').style.width = part + '%';
+    $('avancement').parentElement.setAttribute('aria-valuenow', Math.round(part));
+    $('debut').textContent = heure(debut);
+    $('fin').textContent = heure(debut + duree * 1000);
+    $('reste').textContent = t < duree ? `encore ${Math.ceil((duree - t) / 60)} min` : 'terminé';
+    $('titre-suivant').textContent = titre((i + 1) % programme.length);
+    $('heure-suivant').textContent = 'à ' + heure(suivant);
+  }
+  actualiser();
+  setInterval(actualiser, 1000);
 })();
 </script>
 </body>
