@@ -2,7 +2,7 @@
 const affiches = [
   { titre: "Saint Martin d'Uriage : Police Fédérale", type: "Série", image: "smu-police-federale/serie-smupolicefederale.jpg", lien: "serie-smupolicefederale.html" },
   { titre: "Le crime de la complicité", type: "Court-métrage", image: "court-metrages/lecrimedelacomplicite.jpg", lien: "film-crimedelacomplicite.html" },
-  { titre: "Crimes au bout du monde", type: "Court-métrage", image: "", lien: "film-crimesboutdumonde.html" }
+  { titre: "Crimes au bout du monde", type: "Court-métrage", image: "court-metrages/crimeauboutdumonde.jpg", lien: "film-crimesboutdumonde.html" }
 ];
 
 const mur = document.getElementById('affiches');
