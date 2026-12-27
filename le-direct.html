@@ -46,7 +46,6 @@
   <div class="grille-direct" id="grille-direct" hidden>
     <div>
       <small>En ce moment</small>
-      <img class="vignette-direct" id="image-actuelle" alt="" hidden>
       <strong id="titre-actuel"></strong>
       <div class="barre-direct" role="progressbar" aria-label="Avancement du programme" aria-valuemin="0" aria-valuemax="100"><div id="avancement"></div></div>
       <div class="horaires"><span id="debut"></span><span id="reste"></span><span id="fin"></span></div>
@@ -92,11 +91,12 @@ document.getElementById('direct').addEventListener('playing', () => { document.g
 (() => {
   const $ = id => document.getElementById(id);
   const heure = ms => new Date(ms).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-  const titre = i => PROGRAMME.find(v => v.lien === programme[i].lien)?.titre || `Programme ${i + 1}`;
+  const fiche = v => PROGRAMME.find(p => p.lien === v.lien);
+  const nom = v => fiche(v)?.titre || `Programme ${PROGRAMME.indexOf(fiche(v)) + 1}`;
 
   // image facultative : affichée seulement si elle se charge
-  function montrerImage(balise, i) {
-    const source = PROGRAMME.find(v => v.lien === programme[i].lien)?.image || '';
+  function montrerImage(balise, v) {
+    const source = fiche(v)?.image || '';
     if (balise.dataset.source === source) return;
     balise.dataset.source = source;
     balise.hidden = true;
@@ -113,15 +113,16 @@ document.getElementById('direct').addEventListener('playing', () => { document.g
     const debut = Date.now() - t * 1000;
     const suivant = debut + (duree + PAUSE) * 1000;
     $('grille-direct').hidden = false;
-    $('titre-actuel').textContent = titre(i);
-    montrerImage($('image-actuelle'), i);
-    montrerImage($('image-suivante'), (i + 1) % programme.length);
+    const prochain = programme[i + 1] || ordre(cycleActuel + 1)[0];
+    $('titre-actuel').textContent = nom(programme[i]);
+    montrerImage($('image-actuelle'), programme[i]);
+    montrerImage($('image-suivante'), prochain);
     $('avancement').style.width = part + '%';
     $('avancement').parentElement.setAttribute('aria-valuenow', Math.round(part));
     $('debut').textContent = heure(debut);
     $('fin').textContent = heure(debut + duree * 1000);
     $('reste').textContent = t < duree ? `encore ${Math.ceil((duree - t) / 60)} min` : 'terminé';
-    $('titre-suivant').textContent = titre((i + 1) % programme.length);
+    $('titre-suivant').textContent = nom(prochain);
     $('heure-suivant').textContent = 'à ' + heure(suivant);
   }
   actualiser();
