@@ -19,7 +19,7 @@ h1{display:inline-block;font:italic 800 clamp(2rem,6vw,3.8rem)/1.15 var(--jt);ba
 
 section{padding-top:48px;padding-bottom:56px}
 h2{font:italic 800 2rem var(--jt);margin-bottom:18px;border-bottom:4px solid var(--bleu);display:inline-block}
-h3{font:italic 800 2rem var(--jt);margin-bottom:18px;border-bottom:4px solid var(--bleu);display:inline-block}
+h3{font:italic 800 1.2rem var(--jt);margin-bottom:18px;border-bottom:2px solid var(--bleu);display:inline-block}
 .bouton{display:table;margin-top:20px;background:var(--bleu);color:var(--nuit);padding:12px 28px;border-radius:30px;text-decoration:none;font:italic 800 1.05rem var(--jt)}
 .bouton:hover{background:var(--blanc)}
 
