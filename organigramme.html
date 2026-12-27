@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qui sommes-nous | PIAJTV</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="serie-saison.css">
 <style>
-  .membres{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;text-align:center}
-  .portrait-membre{display:block;width:170px;aspect-ratio:1;margin:auto;border-radius:50%;border:4px solid var(--bleu);background:linear-gradient(135deg,#1b3566,#05070d) center/cover}
-  .membres h3{font-size:1.5rem}
-  .membres p{color:var(--bleu);font-weight:600}
-  .membres small{display:block;opacity:.75}
-  section h2{margin-bottom:32px}
+    .portrait{border:4px solid var(--jt);}
 </style>
 </head>
 <body>
 <script src="nav.js"></script>
 <main>
 <div class="plateau"><div class="synthe"><h1>Qui sommes-nous ?</h1><p>PIAJTV est un projet du service jeunesse.</p></div></div>
-<section><h2>L’équipe de direction</h2><ul class="membres" id="direction"></ul></section>
+<div class="saisons">
+  <div class="distribution">
+    <h2>L’équipe de direction</h2>
+    <ul id="acteurs"></ul>
+  </div>
+</div>
 </main>
 <script src="footer.js"></script>
 <script>
@@ -32,14 +33,12 @@ const equipes = {
   ]
 };
 
-for (const id in equipes) {
-  document.getElementById(id).replaceChildren(...equipes[id].map(m => {
-    const fiche = document.createElement('li');
-    fiche.innerHTML = `<span class="portrait-membre"></span><h3>${m.nom}</h3><p>${m.statut}</p><small>${m.service}</small>`;
-    if (m.photo) fiche.querySelector('span').style.backgroundImage = `url("${m.photo}")`;
-    return fiche;
-  }));
-}
+document.getElementById('acteurs').replaceChildren(...equipes.direction.map(m => {
+  const fiche = document.createElement('li');
+  fiche.innerHTML = `<span class="portrait"></span><h3>${m.nom}</h3><p><strong>${m.statut}</strong></p><p>${m.service}</p>`;
+  if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
+  return fiche;
+}));
 </script>
 </body>
 </html>
