@@ -6,12 +6,13 @@
 <title>Le Direct | PIAJTV</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  .antenne{position:relative;aspect-ratio:16/9;max-height:75vh;width:100%;background:#000;margin:auto}
+  .antenne{position:relative;aspect-ratio:16/9;width:min(100%,133vh);background:#000;margin:auto}
   .antenne video{width:100%;height:100%;pointer-events:none}
   #noir{position:absolute;inset:0;background:#000}
   #son{position:absolute;right:16px;bottom:16px;margin:0;border:0;cursor:pointer;z-index:1}
   [hidden]{display:none!important}
   main section{text-align:center}
+  .logo-antenne{position:absolute;top:2%;right:1.3%;width:10.9%;z-index:1;pointer-events:none}
 </style>
 </head>
 <body>
@@ -22,6 +23,7 @@
   <div class="antenne">
     <video id="direct" playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
     <div id="noir"></div>
+    <img class="logo-antenne" src="logo-direct.png" alt="Service jeunesse de Saint-Martin-d’Uriage">
     <button type="button" id="son" class="bouton" hidden>Activer le son</button>
   </div>
   <p id="message" role="status"></p>
