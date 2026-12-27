@@ -1,12 +1,11 @@
 // ===== LE PROGRAMME DU DIRECT : colle tes liens ici, dans l'ordre de diffusion =====
 // duree : la durée exacte de la vidéo, "minutes:secondes" (ex. "12:35")
 const PROGRAMME = [
-  { lien: "https://mega.nz/file/kcYSnDYa#jtdrCKkw8xhLS80b0DsUAqCg87UThgw04fQwh9TCN9o", duree: "07:55" }, // JT1
-  { lien: "https://mega.nz/file/AIJCDK6S#Wrfgh-GgBT1-sHGR3bdYHki2pqjqOTXRkZSGkC7KBPs", duree: "09:51" },  // Crime complicité
-  { lien: "https://mega.nz/file/MBxnXKRJ#fopliWkMCHq9atwpVR2U6JgL-UCN0XWMsfArgaqo6ZM", duree: "11:13" },  // JT2
-  { lien: "https://mega.nz/file/9chGmTgZ#Z_Wv86qWED7-cAbphmQYQBd-Fcc6D1fXO0-qB7d86Bg", duree: "13:31" },  // Série ep1
-  //{ lien: "https://mega.nz/file/pJp1HZ7L#LMUrzCWAsfI3859bFyKYv4sB3MmNeen_cbWzCPJhkng", duree: "2:36:56" }, //PIAJCUP
-  { lien: "https://mega.nz/file/8YZFhTaY#6rCELu9hG7BRlA9F-NLpzXWKKQ1Ioetzx3qMqyGJ280", duree: "12:55" },
+  { titre: "JT de juillet 2025", image: "jt/jt.png", lien: "https://mega.nz/file/kcYSnDYa#jtdrCKkw8xhLS80b0DsUAqCg87UThgw04fQwh9TCN9o", duree: "07:55" }, // JT1
+  { titre: "Le crime de la complicité", image: "court-metrages/lecrimedelacomplicite.jpg", lien: "https://mega.nz/file/AIJCDK6S#Wrfgh-GgBT1-sHGR3bdYHki2pqjqOTXRkZSGkC7KBPs", duree: "09:51" }, // Crime complicité
+  { titre: "JT de juillet 2026", image: "jt/jt.png", lien: "https://mega.nz/file/MBxnXKRJ#fopliWkMCHq9atwpVR2U6JgL-UCN0XWMsfArgaqo6ZM", duree: "11:13" }, // JT2
+  { titre: "Saint Martin d'Uriage: Police Fédérale", image: "smu-police-federale/serie-smupolicefederale.jpg", lien: "https://mega.nz/file/9chGmTgZ#Z_Wv86qWED7-cAbphmQYQBd-Fcc6D1fXO0-qB7d86Bg", duree: "13:31" }, // Série ep1
+  { titre: "Crime au bout du monde", image: "court-metrages/crimeauboutdumonde.jpg", lien: "https://mega.nz/file/8YZFhTaY#6rCELu9hG7BRlA9F-NLpzXWKKQ1Ioetzx3qMqyGJ280", duree: "12:55" }, //Crime bout du monde
 ];
 const PAUSE = 3; // secondes de noir entre deux vidéos
 // ====================================================================================
