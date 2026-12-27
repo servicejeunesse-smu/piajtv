@@ -5,7 +5,7 @@ const PROGRAMME = [
   { lien: "https://mega.nz/file/AIJCDK6S#Wrfgh-GgBT1-sHGR3bdYHki2pqjqOTXRkZSGkC7KBPs", duree: "09:51" },  // Crime complicité
   { lien: "https://mega.nz/file/MBxnXKRJ#fopliWkMCHq9atwpVR2U6JgL-UCN0XWMsfArgaqo6ZM", duree: "11:13" },  // JT2
   { lien: "https://mega.nz/file/9chGmTgZ#Z_Wv86qWED7-cAbphmQYQBd-Fcc6D1fXO0-qB7d86Bg", duree: "13:31" },  // Série ep1
-  { lien: "https://mega.nz/file/pJp1HZ7L#LMUrzCWAsfI3859bFyKYv4sB3MmNeen_cbWzCPJhkng", duree: "2:36:56" }, //PIAJCUP
+  //{ lien: "https://mega.nz/file/pJp1HZ7L#LMUrzCWAsfI3859bFyKYv4sB3MmNeen_cbWzCPJhkng", duree: "2:36:56" }, //PIAJCUP
   { lien: "https://mega.nz/file/8YZFhTaY#6rCELu9hG7BRlA9F-NLpzXWKKQ1Ioetzx3qMqyGJ280", duree: "12:55" },
 ];
 const PAUSE = 3; // secondes de noir entre deux vidéos
