@@ -1,26 +1,45 @@
-// Les vidéos se nomment videos/1.mp4, videos/2.mp4, videos/3.mp4... sans trou
-const PAUSE = 3; // secondes de noir entre deux vidéos (mets 5 si tu préfères)
-const EXTENSION = '.mp4';
-const DEPART = new Date('2026-01-01T00:00:00Z').getTime(); // repère commun à tous les visiteurs
+// ===== LE PROGRAMME DU DIRECT : colle tes liens ici, dans l'ordre de diffusion =====
+// duree : la durée exacte de la vidéo, "minutes:secondes" (ex. "12:35")
+const PROGRAMME = [
+  { lien: "https://mega.nz/file/kcYSnDYa#jtdrCKkw8xhLS80b0DsUAqCg87UThgw04fQwh9TCN9o", duree: "07:55" }, // JT1
+  { lien: "https://mega.nz/file/AIJCDK6S#Wrfgh-GgBT1-sHGR3bdYHki2pqjqOTXRkZSGkC7KBPs", duree: "09:51" },  // Crime complicité
+  { lien: "https://mega.nz/file/MBxnXKRJ#fopliWkMCHq9atwpVR2U6JgL-UCN0XWMsfArgaqo6ZM", duree: "11:13" },  // JT2
+  { lien: "https://mega.nz/file/9chGmTgZ#Z_Wv86qWED7-cAbphmQYQBd-Fcc6D1fXO0-qB7d86Bg", duree: "13:31" },  // Série ep1
+  { lien: "https://mega.nz/file/pJp1HZ7L#LMUrzCWAsfI3859bFyKYv4sB3MmNeen_cbWzCPJhkng", duree: "2:36:56" }, //PIAJCUP
+  { lien: "https://mega.nz/file/8YZFhTaY#6rCELu9hG7BRlA9F-NLpzXWKKQ1Ioetzx3qMqyGJ280", duree: "12:55" },
+];
+const PAUSE = 3; // secondes de noir entre deux vidéos
+// ====================================================================================
 
+const DEPART = new Date('2026-01-01T00:00:00Z').getTime();
 const video = document.getElementById('direct');
 const noir = document.getElementById('noir');
 const boutonSon = document.getElementById('son');
 const message = document.getElementById('message');
-const programme = [
-  {"https://mega.nz/embed/MBxnXKRJ#fopliWkMCHq9atwpVR2U6JgL-UCN0XWMsfArgaqo6ZM"}
-]; // { source, duree }
+const cache = new Map(); // lien -> promesse de l'adresse lisible
 let actuelle = -1;
+let prete = false;
 
-// Lit la durée d'une vidéo ; renvoie null si le fichier n'existe pas
-function duree(source) {
-  return new Promise(resolve => {
-    const test = document.createElement('video');
-    test.preload = 'metadata';
-    test.onloadedmetadata = () => resolve(test.duration);
-    test.onerror = () => resolve(null);
-    test.src = source;
-  });
+const programme = PROGRAMME.map(v => ({
+  lien: v.lien,
+  duree: v.duree.split(':').reduce((total, n) => total * 60 + Number(n), 0)
+})).filter(v => v.lien && v.duree > 0);
+
+// Transforme un lien en adresse que le lecteur peut lire
+function preparer(lien) {
+  if (!cache.has(lien)) {
+    const mega = lien.match(/mega\.nz\/(?:embed|file)\/([\w-]+#[\w-]+)/);
+    const promesse = !mega ? Promise.resolve(lien) : (async () => {
+      const { File } = await import('https://cdn.jsdelivr.net/npm/megajs@1.2.2/dist/main.browser-es.mjs');
+      const fichier = File.fromURL('https://mega.nz/file/' + mega[1]);
+      await fichier.loadAttributes();
+      const donnees = await fichier.downloadBuffer();
+      return URL.createObjectURL(new Blob([donnees], { type: 'video/mp4' }));
+    })();
+    promesse.catch(() => setTimeout(() => cache.delete(lien), 30000)); // nouvel essai dans 30 s
+    cache.set(lien, promesse);
+  }
+  return cache.get(lien);
 }
 
 // Ce qui doit être à l'antenne à cet instant précis
@@ -28,48 +47,52 @@ function antenne() {
   const total = programme.reduce((s, v) => s + v.duree + PAUSE, 0);
   let t = ((Date.now() - DEPART) / 1000) % total;
   for (let i = 0; i < programme.length; i++) {
-    const bloc = programme[i].duree + PAUSE;
-    if (t < bloc) return { i, t };
-    t -= bloc;
+    if (t < programme[i].duree + PAUSE) return { i, t };
+    t -= programme[i].duree + PAUSE;
   }
   return { i: 0, t: 0 };
 }
 
+async function charger(i) {
+  prete = false;
+  video.removeAttribute('src');
+  message.textContent = 'Connexion au direct…';
+  try {
+    const adresse = await preparer(programme[i].lien);
+    if (actuelle !== i) return; // le programme a avancé pendant le chargement
+    video.src = adresse;
+    prete = true;
+    message.textContent = '';
+    preparer(programme[(i + 1) % programme.length].lien).catch(() => {}); // prépare la suivante
+  } catch (erreur) {
+    console.error(erreur);
+    message.textContent = 'Vidéo indisponible pour le moment.';
+    setTimeout(() => { if (actuelle === i) actuelle = -1; }, 30000);
+  }
+}
+
 function synchroniser() {
   const { i, t } = antenne();
-  if (t >= programme[i].duree) { // écran noir
+  if (actuelle !== i) { actuelle = i; noir.hidden = false; charger(i); }
+  if (!prete || t >= programme[i].duree) {
     noir.hidden = false;
     video.pause();
     return;
   }
-  if (actuelle !== i) {
-    actuelle = i;
-    noir.hidden = false;
-    video.src = programme[i].source;
-  }
-  if (Math.abs(video.currentTime - t) > 2) video.currentTime = t;
-  if (video.paused) video.play().then(() => noir.hidden = true).catch(() => {});
-  else noir.hidden = true;
+  if (video.readyState === 0) return;
+  if (Math.abs(video.currentTime - t) > 2) video.currentTime = Math.min(t, video.duration);
+  if (video.paused && !video.ended) video.play().then(() => noir.hidden = true).catch(() => {});
+  else noir.hidden = video.ended ? false : true;
 }
 
-async function demarrer() {
-  for (let n = 1; ; n++) {
-    const source = 'videos/' + n + EXTENSION;
-    const d = await duree(source);
-    if (d === null) break;
-    programme.push({ source, duree: d });
-  }
-  if (!programme.length) {
-    message.textContent = 'La vidéo videos/1' + EXTENSION + ' est introuvable ou illisible.';
-    return;
-  }
+video.muted = true; // le navigateur n'autorise le démarrage automatique que sans le son
+boutonSon.addEventListener('click', () => { video.muted = false; boutonSon.hidden = true; });
+document.querySelector('.antenne').addEventListener('contextmenu', e => e.preventDefault());
+
+if (programme.length) {
   boutonSon.hidden = false;
   synchroniser();
   setInterval(synchroniser, 500);
+} else {
+  message.textContent = 'Ajoute un lien et sa durée dans direct.js.';
 }
-
-// Le navigateur n'autorise le démarrage automatique que sans le son
-video.muted = true;
-boutonSon.addEventListener('click', () => { video.muted = false; boutonSon.hidden = true; });
-document.querySelector('.antenne').addEventListener('contextmenu', e => e.preventDefault());
-demarrer();
