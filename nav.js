@@ -1,8 +1,7 @@
 // Barre de navigation commune à toutes les pages : modifie les liens ici
 (() => {
   const liens = [
-    ["index.html", "Accueil"], ["affiches.html", "Affiches"], ["le-direct.html", "Le Direct"], ["journaux.html", "Journaux télévisés"],
-    ["courts-metrages.html", "Courts-métrages"], ["serie-smupolicefederale.html", "Série"],
+    ["index.html", "Accueil"], ["le-direct.html", "Le Direct"], ["affiches.html", "Affiches des productions"],  ["journaux.html", "Journaux télévisés et émissions"],
   ];
   const page = location.pathname.split('/').pop().replace('.html', '') || 'index';
   const nav = liens.map(([url, nom]) =>
