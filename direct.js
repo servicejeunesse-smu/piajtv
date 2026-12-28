@@ -7,7 +7,6 @@ const PROGRAMME = [
   { titre: "Saint Martin d'Uriage: Police Fédérale Ep1", image: "smu-police-federale/serie-smupolicefederale.jpg", lien: "https://mega.nz/file/9chGmTgZ#Z_Wv86qWED7-cAbphmQYQBd-Fcc6D1fXO0-qB7d86Bg", duree: "13:31" }, // Série ep1
   { titre: "Crime au bout du monde", image: "court-metrages/crimeauboutdumonde.jpg", lien: "https://mega.nz/file/8YZFhTaY#6rCELu9hG7BRlA9F-NLpzXWKKQ1Ioetzx3qMqyGJ280", duree: "12:55" }, //Crime bout du monde
   { titre: "PIAJTV SPORT: La PIAJCUP, la Coupe de Babyfoot - 1ère partie de phase de poule", image: "jt/piajcup.png", lien: "https://mega.nz/file/lAghxTTT#8WVEzZ50tnYAasVkJTK3_HJ1nTT2MM1cdQ5l6Rf3700", duree: "1:00:11" }, //PiajCup part1
-  { titre: "PIAJTV SPORT: La PIAJCUP, la Coupe de Babyfoot - 2ème partie de phase de poule", image: "jt/piajcup.png", lien: "https://mega.nz/file/xcYhABYI#2k19hkugNc_DYRtVQfr8eezcejfPBG_SuMcezedYzHY", duree: "1:02:59" }, //PiajCup part2
   { titre: "PIAJTV SPORT: La PIAJCUP, la Coupe de Babyfoot - Demis-finales et finale", image: "jt/piajcup.png", lien: "https://mega.nz/file/BVwSBJhQ#3q4qHsNDAs5ov2x6Sk8YsPOKgs81wbQpIPbdEp9mpgk", duree: "33:45" }, //PiajCup part3
 ];
 
