@@ -6,10 +6,12 @@ const PROGRAMME = [
   { titre: "Journal Télévisé de Juillet 2026", image: "jt/jt.png", lien: "https://mega.nz/file/MBxnXKRJ#fopliWkMCHq9atwpVR2U6JgL-UCN0XWMsfArgaqo6ZM", duree: "11:13" }, // JT2
   { titre: "Saint Martin d'Uriage: Police Fédérale Ep1", image: "smu-police-federale/serie-smupolicefederale.jpg", lien: "https://mega.nz/file/9chGmTgZ#Z_Wv86qWED7-cAbphmQYQBd-Fcc6D1fXO0-qB7d86Bg", duree: "13:31" }, // Série ep1
   { titre: "Crime au bout du monde", image: "court-metrages/crimeauboutdumonde.jpg", lien: "https://mega.nz/file/8YZFhTaY#6rCELu9hG7BRlA9F-NLpzXWKKQ1Ioetzx3qMqyGJ280", duree: "12:55" }, //Crime bout du monde
-   { titre: "PIAJTV SPORT: La PIAJCUP en direct", image: "", lien: "https://mega.nz/file/pJp1HZ7L#LMUrzCWAsfI3859bFyKYv4sB3MmNeen_cbWzCPJhkng", duree: "2:36:56" }, //PiajCup
+  { titre: "PIAJTV SPORT: La PIAJCUP, la Coupe de Babyfoot - 1ère partie de phase de poule", image: "jt/piajcup.png", lien: "https://mega.nz/file/lAghxTTT#8WVEzZ50tnYAasVkJTK3_HJ1nTT2MM1cdQ5l6Rf3700", duree: "1:00:11" }, //PiajCup part1
+  { titre: "PIAJTV SPORT: La PIAJCUP, la Coupe de Babyfoot - 2ème partie de phase de poule", image: "jt/piajcup.png", lien: "https://mega.nz/file/xcYhABYI#2k19hkugNc_DYRtVQfr8eezcejfPBG_SuMcezedYzHY", duree: "1:02:59" }, //PiajCup part2
+  { titre: "PIAJTV SPORT: La PIAJCUP, la Coupe de Babyfoot - Demis-finales et finale", image: "jt/piajcup.png", lien: "https://mega.nz/file/BVwSBJhQ#3q4qHsNDAs5ov2x6Sk8YsPOKgs81wbQpIPbdEp9mpgk", duree: "33:45" }, //PiajCup part3
 ];
 
-const PAUSE = 3; // secondes de noir entre deux vidéos
+const PAUSE = 2; // secondes de noir entre deux vidéos
 // ====================================================================================
 
 const DEPART = new Date('2026-01-01T00:00:00Z').getTime();
@@ -20,6 +22,8 @@ const message = document.getElementById('message');
 const cache = new Map(); // lien -> promesse de l'adresse lisible
 let actuelle = -1;
 let prete = false;
+let retard = 0;      // temps passé à charger : le programme est décalé d'autant
+let attente = null;  // heure de début du chargement : le programme est alors figé
 
 const programme = PROGRAMME.map(v => ({
   lien: v.lien,
@@ -75,7 +79,7 @@ function melanger(cycle) {
 // Ce qui doit être à l'antenne à cet instant précis
 function antenne() {
   const total = ORIGINE.reduce((s, v) => s + v.duree + PAUSE, 0);
-  const ecoule = (Date.now() - DEPART) / 1000;
+  const ecoule = ((attente ?? Date.now()) - retard - DEPART) / 1000;
   const cycle = Math.floor(ecoule / total);
   if (cycle !== cycleActuel) { // nouveau tour : on mélange
     cycleActuel = cycle;
@@ -92,17 +96,21 @@ function antenne() {
 
 async function charger(i) {
   prete = false;
+  attente = Date.now(); // on fige le programme
   video.removeAttribute('src');
   message.textContent = 'Connexion au direct…';
   try {
     const adresse = await preparer(programme[i].lien);
-    if (actuelle !== i) return; // le programme a avancé pendant le chargement
+    retard += Date.now() - attente; // la vidéo reprend là où on l'attendait
+    attente = null;
     video.src = adresse;
     prete = true;
     message.textContent = '';
     preparer(programme[(i + 1) % programme.length].lien).catch(() => {}); // prépare la suivante
   } catch (erreur) {
     console.error(erreur);
+    retard += Date.now() - attente;
+    attente = null;
     message.textContent = 'Vidéo indisponible pour le moment.';
     setTimeout(() => { if (actuelle === i) actuelle = -1; }, 30000);
   }
