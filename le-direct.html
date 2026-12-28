@@ -64,6 +64,7 @@
 </main>
 <script src="footer.js"></script>
 <script src="direct.js"></script>
+<script src="annonce.js"></script>
 <script>
 // Plein écran : toute la scène est agrandie, le logo reste sur la vidéo
 (() => {
@@ -128,6 +129,43 @@ document.getElementById('direct').addEventListener('playing', () => { document.g
   }
   actualiser();
   setInterval(actualiser, 1000);
+})();
+</script>
+<script>
+// Fondu au noir (image et son) à la fin de chaque vidéo
+(() => {
+  const FONDU = 2; // durée en secondes
+  const voile = document.getElementById('fondu');
+  setInterval(() => {
+    let reste = Infinity;
+    if (video.readyState > 0 && programme[actuelle]) {
+      const { t } = antenne(); // la coupure suit l'horloge du direct
+      reste = Math.min(video.duration - video.currentTime, programme[actuelle]?.duree - t);
+    }
+    const niveau = Number.isNaN(reste) ? 1 : Math.max(0, Math.min(1, reste / FONDU)); // 1 = image normale, 0 = noir
+    voile.style.opacity = 1 - niveau;
+    video.volume = niveau;
+  }, 50);
+})();
+</script>
+<script>
+// Explique pourquoi l'écran reste noir (après 8 secondes de vidéo reçue sans image)
+(() => {
+  let depuis = null;
+  setInterval(() => {
+    const zone = document.getElementById('diagnostic');
+    const source = video.getAttribute('src');
+    const v = programme[actuelle];
+    if (!source || !v) { depuis = null; zone.textContent = ''; return; }
+    let texte = '';
+    if (video.error) texte = `Format vidéo illisible (erreur ${video.error.code}). Exporte la vidéo en MP4 H.264.`;
+    else if (video.duration && antenne().t >= video.duration && antenne().t < v.duree) texte = `La durée indiquée dans direct.js (${Math.round(v.duree)} s) dépasse la vraie durée (${Math.round(video.duration)} s).`;
+    else if (video.readyState < 2) {
+      depuis ??= Date.now();
+      if (Date.now() - depuis > 8000) texte = 'La vidéo est reçue mais ne s’affiche pas. Vérifie qu’elle est au format MP4 H.264.';
+    } else depuis = null;
+    zone.textContent = texte;
+  }, 1000);
 })();
 </script>
 </body>
