@@ -48,20 +48,14 @@
 <section class="projet">
   <h2>Deux branches, deux direction jeunesse audiovisuelle</h2>
   <p>Les deux branches du projet PIAJTV est dirigé par des jeunes qui propose des idées de réalisations notamment des reportages, des interviews (du côté de la branche PIAJTV: l'actu pour la jeunesse) et des court-métrages, des séries (du côté de la branche PIAJTV FILMS.</p>
-  <div class="branches">
-    <article>
-      <div class="distribution">
-        <h3>L’équipe de direction de la branche</h3>
-        <ul id="productionActu"></ul>
-      </div>
-    </article>
-    <article class="films-branche">
-      <div class="distribution">
-        <h3>L’équipe de direction de la branche</h3>
-        <ul id="productionFilms"></ul>
-      </div>
-    </article>
-  </div>
+    <div class="distribution">
+      <h3>L’équipe de direction de la branche</h3>
+      <ul id="productionActu"></ul>
+    </div>
+    <div class="distribution">
+      <h3>L’équipe de direction de la branche</h3>
+      <ul id="productionFilms"></ul>
+    </div>
 </section>
 </main>
 <script src="footer.js"></script>
@@ -73,54 +67,31 @@ const equipes = {
     { nom: "Yannick ROMERO", statut: "Responsable de production de PIAJTV", service: "Coordinateur jeunesse", photo: "piajtv/Yannick.png" },
     { nom: "Moez JADLAOUI", statut: "Superviseur de production de PIAJTV", service: "Directeur jeunesse", photo: "piajtv/Moez.png" },
     { nom: "Xavier FINI", statut: "Coordinateur de projets de PIAJTV", service: "Animateur jeunesse", photo: "piajtv/Xavier.png" }
-  ],
-  productionActu: [
-    { nom: "Rémi DEVOUASSOUX", statut: "Directeur de branche PIAJTV: l'actu pour la jeunesse", service: "", photo: "piajtv/Rémi.png" },
-    { nom: "Léontine MOREAU", statut: "Directrice de l'information", service: "", photo: "piajtv/Léontine.png" },
-    { nom: "Tom BAÏADA", statut: "Directeur des programmes d'information", service: "", photo: "piajtv/Tom.png" },
-  ],
-  productionFilms: [
-    { nom: "Ennio ARIZZI", statut: "Directeur de branche PIAJTV FILMS", service: "", photo: "piajtv/Ennio.png" },
-    { nom: "Cem YILDIZ", statut: "Directeur de projets audiovisuels", service: "", photo: "piajtv/Cem.png" },
   ]
 };
 
-//document.getElementById('acteurs').replaceChildren(...equipes.direction.map(m => {
-//  const fiche = document.createElement('li');
-//  fiche.innerHTML = `<span class="portrait"></span><h3>${m.nom}</h3><p><strong>${m.statut}</strong></p><p>${m.service}</p>`;
-//  if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
-//  return fiche;
-//}));
+document.getElementById('acteurs').replaceChildren(...equipes.direction.map(m => {
+  const fiche = document.createElement('li');
+  fiche.innerHTML = `<span class="portrait"></span><h3>${m.nom}</h3><p><strong>${m.statut}</strong></p><p>${m.service}</p>`;
+  if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
+  return fiche;
+}));
+</script>
+<script>
+  // La distribution : mets le vrai nom de chaque acteur dans "acteur"
+// photo : ex. "images/acteur1.jpg" (facultatif)
+const distribution = [
+  { nom: "Rémi DEVOUASSOUX", role: "Directeur de branche PIAJTV: l'actu pour la jeunesse", photo: "smu-police-federale/XavierFINI.png" },
+  { nom: "Léontine MOREAU", role: "Directrice de l'information", photo: "smu-police-federale/JohanneMARGUETSCHWEITZER.png" },
+  { nom: "Tom BAÏADA", role: "Directeur des programmes d'information", photo: "smu-police-federale/EnnioARIZZI.png" },
+];
 
-function afficherEquipe(id, membres) {
-  const liste = document.getElementById(id);
-
-  if (!liste) return;
-
-  liste.replaceChildren(...membres.map(m => {
-    const fiche = document.createElement('li');
-
-    fiche.innerHTML = `
-      <span class="portrait"></span>
-      <h3>${m.nom}</h3>
-      <p><strong>${m.statut}</strong></p>
-      <p>${m.service}</p>
-    `;
-
-    if (m.photo) {
-      fiche.querySelector('.portrait').style.backgroundImage =
-        `url("${m.photo}")`;
-    }
-
-    return fiche;
-  }));
-}
-
-afficherEquipe('acteurs', equipes.direction);
-
-afficherEquipe('productionActu', equipes.productionActu);
-
-afficherEquipe('productionFilms', equipes.productionFilms);
+document.getElementById('productionActu').replaceChildren(...distribution.map(p => {
+  const fiche = document.createElement('li');
+  fiche.innerHTML = `<span class="portrait"></span><h3>${p.nom}</h3><p><strong>${p.fonction} ${p.role}</strong></p>`;
+  if (p.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${p.photo}")`;
+  return fiche;
+}));
 </script>
 </body>
 </html>
