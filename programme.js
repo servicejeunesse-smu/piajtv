@@ -6,20 +6,23 @@
 
   try {
     // on lit direct.js sans lancer le lecteur
-    const code = await (await fetch('direct.js', { cache: 'no-store' })).text();
-    const bloc = code.match(/const PROGRAMME = \[[\s\S]*?\n\];/)[0];
-    pause = Number(code.match(/const PAUSE = (\d+)/)[1]);
-    const debut = code.indexOf('function ordre');
-    const melange = debut < 0 ? 'function ordre() { return ORIGINE; }'
-      : code.slice(debut, code.indexOf('// Ce qui doit être à l', debut));
+    const reponse = await fetch('direct.js', { cache: 'no-store' });
+    if (!reponse.ok) throw new Error(`direct.js est introuvable (erreur ${reponse.status}).`);
+    const code = await reponse.text();
+    const bloc = code.match(/(?:const|let|var)\s+PROGRAMME\s*=\s*\[[\s\S]*?\]\s*;/)?.[0];
+    if (!bloc) throw new Error('la liste PROGRAMME est absente de direct.js (ancienne version du fichier ?).');
+    pause = Number(code.match(/PAUSE\s*=\s*(\d+)/)?.[1] ?? 3);
+    // on ne reprend que les deux fonctions de mélange, jamais le code du lecteur
+    const fonctions = code.match(/^function (?:ordre|melanger)\([\s\S]*?^\}/gm) || [];
+    const melange = fonctions.length ? fonctions.join('\n') : 'function ordre() { return ORIGINE; }';
     ({ liste, ordre } = new Function(`${bloc}
       const ORIGINE = PROGRAMME.map(v => ({ ...v,
-        duree: v.duree.split(':').reduce((s, n) => s * 60 + Number(n), 0) })).filter(v => v.lien && v.duree > 0);
+        duree: String(v.duree || '').split(':').reduce((s, n) => s * 60 + Number(n), 0) })).filter(v => v.lien && v.duree > 0);
       ${melange}
       return { liste: ORIGINE, ordre };`)());
   } catch (erreur) {
     console.error(erreur);
-    info.textContent = 'La grille ne peut pas être lue. Elle fonctionne une fois le site mis en ligne.';
+    info.textContent = 'La grille ne peut pas être lue : ' + erreur.message;
     return;
   }
   if (!liste.length) { info.textContent = 'Aucun programme avec une durée dans direct.js.'; return; }
@@ -57,7 +60,7 @@
       let debut = DEPART + cycle * total;
       for (const v of ordre(cycle)) {
         const fin = debut + v.duree;
-        if (debut >= de && debut < a) {
+        if (fin > de && debut < a) {
           const li = document.createElement('li');
           const enCours = maintenant >= debut && maintenant < fin + pause;
           li.className = enCours ? 'direct' : fin < maintenant ? 'passe' : '';
