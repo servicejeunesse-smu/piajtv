@@ -9,7 +9,7 @@
     .antenne{container-type:inline-size}
 
     /* Sortie : le texte et l'image partent, puis le bandeau rentre derrière le logo */
-    #annonce{position:absolute;top:2.6%;right:1.8%;width:40.9cqw;aspect-ratio:40.9/6.05;z-index:0;
+    #annonce{position:absolute;top:2.7%;right:1.8%;width:40.9cqw;aspect-ratio:40.9/6.05;z-index:0;
       display:flex;overflow:hidden;pointer-events:none;border-radius:1cqw;background:#0070c0;color:#fff;
       text-align:left;text-transform:uppercase;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;
       padding-right:11.05cqw;visibility:hidden;clip-path:inset(0 0 0 72%);
