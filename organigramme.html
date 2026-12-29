@@ -17,50 +17,194 @@
   .logo-branche img{max-width:100%;max-height:188px}
 
   
-/* ÉQUIPES PRODUCTION ACTU ET FILMS */
 
-.equipe-production ul {
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 28px;
+/* ==========================================
+   ÉQUIPES DE PRODUCTION PIAJTV
+   productionActu + productionFilms
+   ========================================== */
+
+.equipe-production {
+  width: 100%;
+  margin: 25px 0 45px;
 }
 
+/* TITRES DES BRANCHES */
+.equipe-production > h3 {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 22px;
+  line-height: 1.4;
+}
+
+/* GRILLE DES MEMBRES */
+.equipe-production ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 35px;
+
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(200px, 1fr)
+  );
+
+  gap: 28px;
+  align-items: start;
+}
+
+/* FICHE INDIVIDUELLE */
+.equipe-production li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  padding: 12px;
+
+  background: none;
+  border: none;
+  border-radius: 12px;
+
+  transition: transform 0.25s ease;
+}
+
+/* PETIT EFFET AU SURVOL */
+.equipe-production li:hover {
+  transform: translateY(-4px);
+}
+
+/* PHOTOS FORMAT 3/4 */
 .equipe-production .portrait-production {
+  display: block;
+
   width: 140px;
   aspect-ratio: 3 / 4;
   height: auto;
+
+  margin: 0 auto 13px;
+
   border-radius: 10px;
+  overflow: hidden;
+
+  background-color: #111827;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  border: 1px solid rgba(255,255,255,0.15);
+
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
 }
 
-.equipe-production h3 {
+/* NOMS */
+.equipe-production li h3 {
+  color: #fff;
+
   font-size: 1.05rem;
+  font-weight: 700;
+
+  line-height: 1.35;
+  margin: 5px 0 6px;
 }
 
-.equipe-production p {
-  font-size: .88rem;
+/* FONCTIONS */
+.equipe-production li p {
+  color: #aeb8ca;
+
+  font-size: 0.88rem;
+  font-weight: 400;
+
+  line-height: 1.5;
+  margin: 0;
 }
 
-@media (max-width: 600px) {
-  .equipe-production .portrait-production {
-    width: 115px;
-  }
-}
-
-.equipe-production strong {
+/* MISE EN VALEUR DES FONCTIONS */
+.equipe-production li strong {
   color: var(--bleu);
   font-weight: 500;
 }
 
-/* MOBILE */
+/* ==========================================
+   RESPONSIVE TABLETTES
+   ========================================== */
+
+@media (max-width: 900px) {
+
+  .equipe-production ul {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(170px, 1fr)
+    );
+
+    gap: 22px;
+  }
+
+  .equipe-production .portrait-production {
+    width: 125px;
+  }
+
+}
+
+/* ==========================================
+   RESPONSIVE MOBILES
+   ========================================== */
+
 @media (max-width: 600px) {
+
+  .equipe-production {
+    margin: 20px 0 35px;
+  }
+
+  .equipe-production > h3 {
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+  }
+
   .equipe-production ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
 
-  .equipe-production .portrait-production {
-    width: 95px;
+  .equipe-production li {
+    padding: 8px 4px;
   }
+
+  .equipe-production .portrait-production {
+    width: 115px;
+    aspect-ratio: 3 / 4;
+  }
+
+  .equipe-production li h3 {
+    font-size: 0.95rem;
+  }
+
+  .equipe-production li p {
+    font-size: 0.8rem;
+  }
+
 }
+
+/* ==========================================
+   PETITS ÉCRANS
+   ========================================== */
+
+@media (max-width: 360px) {
+
+  .equipe-production ul {
+    gap: 10px;
+  }
+
+  .equipe-production .portrait-production {
+    width: 100px;
+  }
+
+  .equipe-production li h3 {
+    font-size: 0.85rem;
+  }
+
+}
+
 
 </style>
 </head>
