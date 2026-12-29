@@ -15,108 +15,6 @@
   .films-branche h3{font-family:var(--polar);font-weight:400}
   .logo-branche{display:grid;place-items:center;height:220px;margin-bottom:18px;background:#fff;color:#000;border-radius:14px;padding:16px;font:italic 800 1.5rem var(--jt)}
   .logo-branche img{max-width:100%;max-height:188px}
-
-  
-
-
-/* ==========================================
-   ÉQUIPES PRODUCTION ACTU ET FILMS
-   ========================================== */
-
-.equipe-production {
-  width: 100%;
-  margin: 25px 0 45px;
-}
-
-/* TITRES */
-.equipe-production > h3 {
-  color: #fff;
-  font-size: 1.3rem;
-  font-weight: 700;
-  margin-bottom: 25px;
-}
-
-/* GRILLE */
-.equipe-production ul {
-  list-style: none;
-  padding: 0;
-  margin: 20px 0 35px;
-
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(260px, 1fr)
-  );
-
-  gap: 30px;
-  align-items: start;
-}
-
-/* FICHES */
-.equipe-production li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-
-  padding: 12px;
-  background: none;
-  border: none;
-  border-radius: 12px;
-
-  transition: transform 0.25s ease;
-}
-
-.equipe-production li:hover {
-  transform: translateY(-4px);
-}
-
-/* PHOTOS FORMAT 3/4 */
-.equipe-production .portrait-production {
-  display: block;
-
-  width: 290px;
-  aspect-ratio: 3 / 4;
-  height: auto;
-
-  margin: 0 auto 15px;
-
-  border-radius: 10px;
-  background-color: #111827;
-
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-
-  border: 1px solid rgba(255,255,255,0.15);
-  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
-}
-
-/* NOMS */
-.equipe-production li h3 {
-  color: #fff;
-  font-size: 1.8rem;
-  font-weight: 700;
-  line-height: 1.35;
-  margin: 5px 0 6px;
-}
-
-/* FONCTIONS */
-.equipe-production li p {
-  color: #aeb8ca;
-  font-size: 0.9rem;
-  font-weight: 400;
-  line-height: 1.5;
-  margin: 0;
-}
-
-/* FONCTIONS EN COULEUR */
-.equipe-production li strong {
-  color: var(--bleu);
-  font-weight: 500;
-}
-
-
 </style>
 </head>
 <body>
@@ -131,36 +29,21 @@
 </div>
 <section class="projet">
   <h2>Deux branches, un projet</h2>
-  <p>PIAJTV est le projet qui regroupe l’ensemble des productions audiovisuelles produites et réalisées par les jeunes du service jeunesse. Il se divise en deux branches</p>
+  <p>PIAJTV est le projet qui regroupe l’ensemble des productions audiovisuelles produites et réalisées par les jeunes du service jeunesse. Il se divise en deux parties.</p>
   <div class="branches">
     <article>
-      <div class="logo-branche"><img src="piajtv_actupourlajeunesse.jpg" alt="PIAJTV, l’actu pour la jeunesse"></div>
-      <h3>PIAJTV: l’actu pour la jeunesse</h3>
+      <div class="logo-branche"><img src="logo.png" alt="PIAJTV, l’actu pour la jeunesse"></div>
+      <h3>PIAJTV : l’actu pour la jeunesse</h3>
       <p>Toutes les productions de journaux télévisés et les émissions en direct.</p>
       <a class="bouton" href="journaux.html">Voir les journaux</a>
     </article>
     <article class="films-branche">
-      <div class="logo-branche"><img src="piajtv_films.jpg" alt="PIAJTV FILMS"></div>
+      <div class="logo-branche"><img src="logo-films.png" alt="PIAJTV FILMS"></div>
       <h3>PIAJTV FILMS</h3>
       <p>Toutes les productions de courts-métrages et de séries.</p>
       <a class="bouton" href="affiches.html">Voir les films et séries</a>
     </article>
   </div>
-</section>
-<section class="projet">
-  <h2>Deux branches, deux direction jeunesse audiovisuelle</h2>
-  <p>Les deux branches du projet PIAJTV est dirigé par des jeunes qui propose des idées de réalisations notamment des reportages, des interviews (du côté de la branche PIAJTV: l'actu pour la jeunesse) et des court-métrages, des séries (du côté de la branche PIAJTV FILMS.</p>
-    <!-- ÉQUIPE PRODUCTION ACTU -->
-    <div class="distribution equipe-production">
-      <h3>L’équipe de direction de la branche</h3>
-      <ul id="productionActu"></ul>
-    </div>
-
-    <!-- ÉQUIPE PRODUCTION FILMS -->
-    <div class="distribution equipe-production">
-      <h3 class="films-branche">L’équipe de direction de la branche</h3>
-      <ul id="productionFilms"></ul>
-    </div>
 </section>
 </main>
 <script src="footer.js"></script>
@@ -182,53 +65,6 @@ document.getElementById('acteurs').replaceChildren(...equipes.direction.map(m =>
   return fiche;
 }));
 </script>
-<script>
-
-const productionActu = [
-  {nom: "Rémi DEVOUASSOUX",role: "Directeur de branche",photo: "piajtv/Rémi.png"},
-  {nom: "Léontine MOREAU",role: "Directrice de l'information",photo: "piajtv/Léontine.png"},
-  {nom: "Tom BAÏADA",role: "Directeur des programmes d'information",photo: "piajtv/Tom.png"}
-];
-
-const productionFilms = [
-  {nom: "Ennio ARIZZI",role: "Directeur de branche",photo: "piajtv/Ennio.png"},
-  {nom: "Cem YILDIZ",role: "Directeur de projets audiovisuels",photo: "piajtv/Cem.png"}
-];
-
-function afficherProduction(id, membres) {
-  const liste = document.getElementById(id);
-
-  liste.replaceChildren(
-    ...membres.map(personne => {
-      const fiche = document.createElement("li");
-
-      const portrait = document.createElement("span");
-      portrait.className = "portrait-production";
-
-      if (personne.photo) {
-        portrait.style.backgroundImage =
-          `url("${personne.photo}")`;
-      }
-
-      const nom = document.createElement("h3");
-      nom.textContent = personne.nom;
-
-      const fonction = document.createElement("p");
-      const role = document.createElement("strong");
-      role.textContent = personne.role;
-
-      fonction.appendChild(role);
-
-      fiche.append(portrait, nom, fonction);
-
-      return fiche;
-    })
-  );
-}
-
-afficherProduction("productionActu", productionActu);
-afficherProduction("productionFilms", productionFilms);
-
-</script>
+<script src="direction-jeunes.js"></script>
 </body>
 </html>
