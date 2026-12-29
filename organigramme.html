@@ -24,7 +24,7 @@
 <div class="saisons">
   <div class="distribution">
     <h2>L’équipe de direction</h2>
-    <ul id="direction"></ul>
+    <ul id="acteurs"></ul>
   </div>
 </div>
 <section class="projet">
@@ -78,47 +78,12 @@ const equipes = {
   ]
 };
 
-document.getElementById('direction').replaceChildren(...equipes.direction.map(m => {
+document.getElementById('acteurs').replaceChildren(...equipes.direction.map(m => {
   const fiche = document.createElement('li');
   fiche.innerHTML = `<span class="portrait"></span><h3>${m.nom}</h3><p><strong>${m.statut}</strong></p><p>${m.service}</p>`;
   if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
   return fiche;
 }));
 </script>
-<!--<script>
-// statut : le rôle dans PIAJTV ; service : la fonction au service jeunesse
-// photo : facultative, ex. "equipe/prenom.png"
-const equipes = {
-  productionActu: [
-    { nom: "Rémi DEVOUASSOUX", statut: "Directeur de branche PIAJTV: l'actu pour la jeunesse", service: "", photo: "piajtv/Rémi.png" },
-    { nom: "Léontine MOREAU", statut: "Directrice de l'information", service: "", photo: "piajtv/Léontine.png" },
-    { nom: "Tom BAÏADA", statut: "Directeur des programmes d'information", service: "", photo: "piajtv/Tom.png" },
-  ]
-};
-
-document.getElementById('productionActu').replaceChildren(...equipes.productionActu.map(m => {
-  const fiche = document.createElement('li');
-  fiche.innerHTML = `<span class="portrait"></span><h3>${m.nom}</h3><p><strong>${m.statut}</strong></p><p>${m.service}</p>`;
-  if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
-  return fiche;
-}));
-</script>
-<script>
-// statut : le rôle dans PIAJTV ; service : la fonction au service jeunesse
-// photo : facultative, ex. "equipe/prenom.png"
-const equipes = {
-  productionFilms: [
-    { nom: "Ennio ARIZZI", statut: "Directeur de branche PIAJTV FILMS", service: "", photo: "piajtv/Ennio.png" },
-    { nom: "Cem YILDIZ", statut: "Directeur de projets audiovisuels", service: "", photo: "piajtv/Cem.png" },
-  ],
-};
-
-document.getElementById('productionFilms').replaceChildren(...equipes.productionFilms.map(m => {
-  const fiche = document.createElement('li');
-  fiche.innerHTML = `<span class="portrait"></span><h3>${m.nom}</h3><p><strong>${m.statut}</strong></p><p>${m.service}</p>`;
-  if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
-  return fiche;
-}));
-</script>-->
 </body>
 </html>
