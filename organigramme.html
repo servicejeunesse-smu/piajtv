@@ -50,14 +50,12 @@
   <p>Les deux branches du projet PIAJTV est dirigé par des jeunes qui propose des idées de réalisations notamment des reportages, des interviews (du côté de la branche PIAJTV: l'actu pour la jeunesse) et des court-métrages, des séries (du côté de la branche PIAJTV FILMS.</p>
   <div class="branches">
     <article>
-      <h2>PIAJTV: l'actu pour la jeunesse</h2>
       <div class="distribution">
         <h3>L’équipe de direction de la branche</h3>
         <ul id="productionActu"></ul>
       </div>
     </article>
     <article class="films-branche">
-      <h2>PIAJTV FILMS</h2>
       <div class="distribution">
         <h3>L’équipe de direction de la branche</h3>
         <ul id="productionFilms"></ul>
@@ -89,14 +87,14 @@ document.getElementById('acteurs').replaceChildren(...equipes.direction.map(m =>
 // statut : le rôle dans PIAJTV ; service : la fonction au service jeunesse
 // photo : facultative, ex. "equipe/prenom.png"
 const equipes = {
-  productionActu: [
+  direction: [
     { nom: "Rémi DEVOUASSOUX", statut: "Directeur de branche PIAJTV: l'actu pour la jeunesse", service: "", photo: "piajtv/Rémi.png" },
     { nom: "Léontine MOREAU", statut: "Directrice de l'information", service: "", photo: "piajtv/Léontine.png" },
     { nom: "Tom BAÏADA", statut: "Directeur des programmes d'information", service: "", photo: "piajtv/Tom.png" },
   ]
 };
 
-document.getElementById('productionActu').replaceChildren(...equipes.productionActu.map(m => {
+document.getElementById('productionActu').replaceChildren(...equipes.direction.map(m => {
   const fiche = document.createElement('li');
   fiche.innerHTML = `<span class="portrait"></span><h3>${m.nom}</h3><p><strong>${m.statut}</strong></p><p>${m.service}</p>`;
   if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
@@ -107,13 +105,13 @@ document.getElementById('productionActu').replaceChildren(...equipes.productionA
 // statut : le rôle dans PIAJTV ; service : la fonction au service jeunesse
 // photo : facultative, ex. "equipe/prenom.png"
 const equipes = {
-  productionFilms: [
+  direction: [
     { nom: "Ennio ARIZZI", statut: "Directeur de branche PIAJTV FILMS", service: "", photo: "piajtv/Ennio.png" },
     { nom: "Cem YILDIZ", statut: "Directeur de projets audiovisuels", service: "", photo: "piajtv/Cem.png" },
-  ],
+  ]
 };
 
-document.getElementById('productionFilms').replaceChildren(...equipes.productionFilms.map(m => {
+document.getElementById('productionFilms').replaceChildren(...equipes.direction.map(m => {
   const fiche = document.createElement('li');
   fiche.innerHTML = `<span class="portrait"></span><h3>${m.nom}</h3><p><strong>${m.statut}</strong></p><p>${m.service}</p>`;
   if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
