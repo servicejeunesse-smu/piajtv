@@ -75,16 +75,7 @@ const equipes = {
     { nom: "Yannick ROMERO", statut: "Responsable de production de PIAJTV", service: "Coordinateur jeunesse", photo: "piajtv/Yannick.png" },
     { nom: "Moez JADLAOUI", statut: "Superviseur de production de PIAJTV", service: "Directeur jeunesse", photo: "piajtv/Moez.png" },
     { nom: "Xavier FINI", statut: "Coordinateur de projets de PIAJTV", service: "Animateur jeunesse", photo: "piajtv/Xavier.png" }
-  ],
-  productionActu: [
-    { nom: "Rémi DEVOUASSOUX", statut: "Directeur de branche PIAJTV: l'actu pour la jeunesse", service: "", photo: "piajtv/Rémi.png" },
-    { nom: "Léontine MOREAU", statut: "Directrice de l'information", service: "", photo: "piajtv/Léontine.png" },
-    { nom: "Tom BAÏADA", statut: "Directeur des programmes d'information", service: "", photo: "piajtv/Tom.png" },
-  ],
-  productionFilms: [
-    { nom: "Ennio ARIZZI", statut: "Directeur de branche PIAJTV FILMS", service: "", photo: "piajtv/Ennio.png" },
-    { nom: "Cem YILDIZ", statut: "Directeur de projets audiovisuels", service: "", photo: "piajtv/Cem.png" },
-  ],
+  ]
 };
 
 document.getElementById('direction').replaceChildren(...equipes.direction.map(m => {
@@ -93,6 +84,17 @@ document.getElementById('direction').replaceChildren(...equipes.direction.map(m 
   if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
   return fiche;
 }));
+</script>
+<script>
+// statut : le rôle dans PIAJTV ; service : la fonction au service jeunesse
+// photo : facultative, ex. "equipe/prenom.png"
+const equipes = {
+  productionActu: [
+    { nom: "Rémi DEVOUASSOUX", statut: "Directeur de branche PIAJTV: l'actu pour la jeunesse", service: "", photo: "piajtv/Rémi.png" },
+    { nom: "Léontine MOREAU", statut: "Directrice de l'information", service: "", photo: "piajtv/Léontine.png" },
+    { nom: "Tom BAÏADA", statut: "Directeur des programmes d'information", service: "", photo: "piajtv/Tom.png" },
+  ]
+};
 
 document.getElementById('productionActu').replaceChildren(...equipes.productionActu.map(m => {
   const fiche = document.createElement('li');
@@ -100,6 +102,16 @@ document.getElementById('productionActu').replaceChildren(...equipes.productionA
   if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
   return fiche;
 }));
+</script>
+<script>
+// statut : le rôle dans PIAJTV ; service : la fonction au service jeunesse
+// photo : facultative, ex. "equipe/prenom.png"
+const equipes = {
+  productionFilms: [
+    { nom: "Ennio ARIZZI", statut: "Directeur de branche PIAJTV FILMS", service: "", photo: "piajtv/Ennio.png" },
+    { nom: "Cem YILDIZ", statut: "Directeur de projets audiovisuels", service: "", photo: "piajtv/Cem.png" },
+  ],
+};
 
 document.getElementById('productionFilms').replaceChildren(...equipes.productionFilms.map(m => {
   const fiche = document.createElement('li');
