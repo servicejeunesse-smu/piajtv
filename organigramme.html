@@ -120,15 +120,15 @@ document.getElementById('acteurs').replaceChildren(...equipes.direction.map(m =>
 <script>
   // La distribution : mets le vrai nom de chaque acteur dans "acteur"
 // photo : ex. "images/acteur1.jpg" (facultatif)
-const distribution = [
+const productionActu = [
   { nom: "Rémi DEVOUASSOUX", role: "Directeur de branche PIAJTV: l'actu pour la jeunesse", photo: "piajtv/Rémi.png" },
   { nom: "Léontine MOREAU", role: "Directrice de l'information", photo: "piajtv/Léontine.png" },
   { nom: "Tom BAÏADA", role: "Directeur des programmes d'information", photo: "piajtv/Tom.png" },
 ];
 
-document.getElementById('productionActu').replaceChildren(...distribution.map(p => {
+document.getElementById('productionActu').replaceChildren(...productionActu.map(p => {
   const fiche = document.createElement('li');
-  fiche.innerHTML = `<span class="portrait"></span><h3>${p.nom}</h3><p><strong>${p.fonction} ${p.role}</strong></p>`;
+  fiche.innerHTML = `<span class="portrait"></span><h3>${p.nom}</h3><p><strong>${p.role}</strong></p>`;
   if (p.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${p.photo}")`;
   return fiche;
 }));
@@ -136,14 +136,14 @@ document.getElementById('productionActu').replaceChildren(...distribution.map(p 
 <script>
   // La distribution : mets le vrai nom de chaque acteur dans "acteur"
 // photo : ex. "images/acteur1.jpg" (facultatif)
-const distribution = [
+const productionFilms = [
   { nom: "Ennio ARIZZI", role: "Directeur de branche PIAJTV FILMS", photo: "piajtv/Ennio.png" },
   { nom: "Cem YILDIZ", role: "Directeur de projets audiovisuels", photo: "piajtv/Cem.png" },
 ];
 
-document.getElementById('productionFilms').replaceChildren(...distribution.map(p => {
+document.getElementById('productionFilms').replaceChildren(...productionFilms.map(p => {
   const fiche = document.createElement('li');
-  fiche.innerHTML = `<span class="portrait"></span><h3>${p.nom}</h3><p><strong>${p.fonction} ${p.role}</strong></p>`;
+  fiche.innerHTML = `<span class="portrait"></span><h3>${p.nom}</h3><p><strong>${p.role}</strong></p>`;
   if (p.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${p.photo}")`;
   return fiche;
 }));
