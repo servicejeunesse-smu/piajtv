@@ -93,7 +93,7 @@
       <ul id="productionActu"></ul>
     </div>
     <div class="distribution">
-      <h3>L’équipe de direction de la branche</h3>
+      <h3 class="films-branche">L’équipe de direction de la branche</h3>
       <ul id="productionFilms"></ul>
     </div>
 </section>
@@ -124,6 +124,7 @@ const productionActu = [
   { nom: "Rémi DEVOUASSOUX", role: "Directeur de branche PIAJTV: l'actu pour la jeunesse", photo: "piajtv/Rémi.png" },
   { nom: "Léontine MOREAU", role: "Directrice de l'information", photo: "piajtv/Léontine.png" },
   { nom: "Tom BAÏADA", role: "Directeur des programmes d'information", photo: "piajtv/Tom.png" },
+  { nom: "", role: "", photo: "" },
 ];
 
 document.getElementById('productionActu').replaceChildren(...productionActu.map(p => {
@@ -139,6 +140,8 @@ document.getElementById('productionActu').replaceChildren(...productionActu.map(
 const productionFilms = [
   { nom: "Ennio ARIZZI", role: "Directeur de branche PIAJTV FILMS", photo: "piajtv/Ennio.png" },
   { nom: "Cem YILDIZ", role: "Directeur de projets audiovisuels", photo: "piajtv/Cem.png" },
+  { nom: "", role: "", photo: "" },
+  { nom: "", role: "", photo: "" },
 ];
 
 document.getElementById('productionFilms').replaceChildren(...productionFilms.map(p => {
