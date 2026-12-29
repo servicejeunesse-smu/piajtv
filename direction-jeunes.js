@@ -15,19 +15,25 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .direction-jeunes h2{margin-bottom:28px}
-    .direction-jeunes h3{font-size:1.5rem;margin:28px 0 16px;color:var(--bleu)}
-    .direction-jeunes ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:32px;text-align:center}
-    .direction-jeunes li{width:260px;max-width:100%}
-    .direction-jeunes .portrait{display:block;width:100%;aspect-ratio:3/4;border-radius:18px;background:linear-gradient(135deg,#1b3566,#05070d) center/cover}
-    .direction-jeunes strong{display:block;font-size:1.8rem;line-height:1.2;margin-top:14px}`;
+    .branches article{display:flex;flex-direction:column;background:#0b2456;border-top:6px solid var(--bleu);border-radius:16px;padding:22px}
+    .equipe-jeunes{margin:20px 0 4px}
+    .equipe-jeunes h4{color:var(--bleu);font-size:1.05rem;margin-bottom:12px}
+    .equipe-jeunes ul{list-style:none;display:grid;gap:10px}
+    .equipe-jeunes li{display:flex;align-items:center;gap:14px;background:#061638;border-radius:12px;padding:10px 14px}
+    .rond{flex:none;width:64px;height:64px;border-radius:50%;border:3px solid var(--bleu);background:linear-gradient(135deg,#1b3566,#05070d) center/cover}
+    .equipe-jeunes strong{display:block;font-size:1.2rem}
+    .branches article .bouton{margin:auto auto 0 0;transform:translateY(8px)}`;
   document.head.append(style);
 
-  const section = document.createElement('section');
-  section.className = 'direction-jeunes';
-  section.innerHTML = '<h2>La direction jeunesse audiovisuelle</h2>' + branches.map(b =>
-    `<h3>${b.titre}</h3><ul>${b.jeunes.map(j =>
-      `<li><span class="portrait"${j.photo ? ` style="background-image:url('${j.photo}')"` : ''}></span><strong>${j.nom}</strong>${j.role}</li>`
-    ).join('')}</ul>`).join('');
-  document.querySelector('main').append(section);
+  // chaque équipe est placée dans le bloc de sa branche
+  const blocs = document.querySelectorAll('.branches article');
+  branches.forEach((b, i) => {
+    if (!blocs[i]) return;
+    const equipe = document.createElement('div');
+    equipe.className = 'equipe-jeunes';
+    equipe.innerHTML = '<h4>Direction jeunesse audiovisuelle</h4><ul>' + b.jeunes.map(j =>
+      `<li><span class="rond"${j.photo ? ` style="background-image:url('${j.photo}')"` : ''}></span><div><strong>${j.nom}</strong>${j.role}</div></li>`
+    ).join('') + '</ul>';
+    blocs[i].insertBefore(equipe, blocs[i].querySelector('.bouton'));
+  });
 })();
