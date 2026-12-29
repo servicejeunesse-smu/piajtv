@@ -24,7 +24,7 @@
 <div class="saisons">
   <div class="distribution">
     <h2>L’équipe de direction</h2>
-    <ul id="acteurs"></ul>
+    <ul id="direction"></ul>
   </div>
 </div>
 <section class="projet">
@@ -45,6 +45,26 @@
     </article>
   </div>
 </section>
+<section class="projet">
+  <h2>Deux branches, deux direction jeunesse audiovisuelle</h2>
+  <p>Les deux branches du projet PIAJTV est dirigé par des jeunes qui propose des idées de réalisations notamment des reportages, des interviews (du côté de la branche PIAJTV: l'actu pour la jeunesse) et des court-métrages, des séries (du côté de la branche PIAJTV FILMS.</p>
+  <div class="branches">
+    <article>
+      <h3>PIAJTV: l'actu pour la jeunesse</h3>
+      <div class="distribution">
+        <h2>L’équipe de direction de la branche</h2>
+        <ul id="productionActu"></ul>
+      </div>
+    </article>
+    <article class="films-branche">
+      <h3>PIAJTV FILMSe</h3>
+      <div class="distribution">
+        <h2>L’équipe de direction de la branche</h2>
+        <ul id="productioNfILMS"></ul>
+      </div>
+    </article>
+  </div>
+</section>
 </main>
 <script src="footer.js"></script>
 <script>
@@ -52,13 +72,36 @@
 // photo : facultative, ex. "equipe/prenom.png"
 const equipes = {
   direction: [
-    { nom: "Yannick ROMERO", statut: "Directeur de production de PIAJTV", service: "Coordinateur jeunesse", photo: "piajtv/Yannick.png" },
-    { nom: "Moez JADLAOUI", statut: "Assistant de production de PIAJTV", service: "Directeur jeunesse", photo: "piajtv/Moez.png" },
-    { nom: "Xavier FINI", statut: "Rédacteur en chef de PIAJTV", service: "Animateur jeunesse", photo: "piajtv/Xavier.png" }
-  ]
+    { nom: "Yannick ROMERO", statut: "Responsable de production de PIAJTV", service: "Coordinateur jeunesse", photo: "piajtv/Yannick.png" },
+    { nom: "Moez JADLAOUI", statut: "Superviseur de production de PIAJTV", service: "Directeur jeunesse", photo: "piajtv/Moez.png" },
+    { nom: "Xavier FINI", statut: "Coordinateur de projets de PIAJTV", service: "Animateur jeunesse", photo: "piajtv/Xavier.png" }
+  ],
+  productionActu: [
+    { nom: "Rémi DEVOUASSOUX", statut: "Directeur de branche PIAJTV: l'actu pour la jeunesse", service: "", photo: "piajtv/Rémi.png" },
+    { nom: "Léontine MOREAU", statut: "Directrice de l'information", service: "", photo: "piajtv/Léontine.png" },
+    { nom: "Tom BAÏADA", statut: "Directeur des programmes d'information", service: "", photo: "piajtv/Tom.png" },
+  ],
+  productionFilms: [
+    { nom: "Ennio ARIZZI", statut: "Directeur de branche PIAJTV FILMS", service: "", photo: "piajtv/Ennio.png" },
+    { nom: "Cem YILDIZ", statut: "Directeur de projets audiovisuels", service: "", photo: "piajtv/Cem.png" },
+  ],
 };
 
-document.getElementById('acteurs').replaceChildren(...equipes.direction.map(m => {
+document.getElementById('direction').replaceChildren(...equipes.direction.map(m => {
+  const fiche = document.createElement('li');
+  fiche.innerHTML = `<span class="portrait"></span><h3>${m.nom}</h3><p><strong>${m.statut}</strong></p><p>${m.service}</p>`;
+  if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
+  return fiche;
+}));
+
+document.getElementById('productionActu').replaceChildren(...equipes.productionActu.map(m => {
+  const fiche = document.createElement('li');
+  fiche.innerHTML = `<span class="portrait"></span><h3>${m.nom}</h3><p><strong>${m.statut}</strong></p><p>${m.service}</p>`;
+  if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
+  return fiche;
+}));
+
+document.getElementById('productionFilms').replaceChildren(...equipes.productionFilms.map(m => {
   const fiche = document.createElement('li');
   fiche.innerHTML = `<span class="portrait"></span><h3>${m.nom}</h3><p><strong>${m.statut}</strong></p><p>${m.service}</p>`;
   if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
