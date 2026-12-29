@@ -1,16 +1,15 @@
 // Bandeau « À suivre » : image et titre du prochain programme, à gauche du logo
 (() => {
-  const AVANT_LA_FIN = 5; // le bandeau entre 5 s avant la fin…
-  const SORTIE = 1;       // …et repart 1 s avant la fin
+  const AVANT_LA_FIN = 20; // le bandeau entre 5 s avant la fin…
+  const SORTIE = 5;       // …et repart 1 s avant la fin
 
   const style = document.createElement('style');
   style.textContent = `
     @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap');
     .antenne{container-type:inline-size}
-    .antenne .logo-antenne{border-radius:1cqw;z-index:2}
 
     /* Sortie : le texte et l'image partent, puis le bandeau rentre derrière le logo */
-    #annonce{position:absolute;top:2.6%;right:1.8%;width:40.9cqw;aspect-ratio:40.9/6.05;z-index:1;
+    #annonce{position:absolute;top:2.6%;right:1.8%;width:40.9cqw;aspect-ratio:40.9/6.05;z-index:0;
       display:flex;overflow:hidden;pointer-events:none;border-radius:1cqw;background:#0070c0;color:#fff;
       text-align:left;text-transform:uppercase;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;
       padding-right:11.05cqw;visibility:hidden;clip-path:inset(0 0 0 72%);
@@ -18,7 +17,7 @@
     #annonce .texte{flex:1;min-width:0;overflow:hidden;padding:.35cqw .4cqw 0 .5cqw}
     #annonce strong,#annonce b{display:block;font-weight:600;opacity:0;transform:translateY(120%);
       transition:transform .25s ease-in,opacity .25s}
-    #annonce strong{font-size:2.35cqw;line-height:1.2}
+    #annonce strong{font:italic 800 2.35cqw/1.2 var(--jt)}
     #annonce b{font-size:1.5cqw;line-height:1.2;max-height:2.45em;overflow:hidden}
     #annonce img{width:10.6cqw;height:100%;object-fit:cover;flex:none;
       clip-path:inset(0 0 0 100%);transform:scale(1.25);
