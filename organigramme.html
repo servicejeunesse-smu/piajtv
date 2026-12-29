@@ -16,45 +16,14 @@
   .logo-branche{display:grid;place-items:center;height:220px;margin-bottom:18px;background:#fff;color:#000;border-radius:14px;padding:16px;font:italic 800 1.5rem var(--jt)}
   .logo-branche img{max-width:100%;max-height:188px}
 
-  /* Distribution productionActu */
-  .distribution{margin-bottom:24px}
-  #productionActu{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
-  #productionActu li{background:#1d1f26;border:1px solid #2a2e38;border-radius:18px;padding:16px;text-align:center;color:#b4b8c4}
-  #productionActu h3{color:#fff;margin:10px 0 4px}
-  #productionActu strong{color:var(--bleu)}
-  .portrait{display:block;width:96px;height:96px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#1b3566,#05070d) center/cover}
-  #productionActu h3{font-size:1.5rem;font-weight:800;line-height:1.2}
-  #productionActu p{font-size:.9rem}
-  /* Distribution sans cadre */
-  .distribution h2{color:#fff}
-  #productionActu li{background:none;border:0;border-radius:0;padding:8px}
-  /* Distribution en grand */
-  .distribution{padding:24px 0 48px}
-  .distribution h2{font-size:2.6rem;margin-bottom:28px}
-  #productionActu{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
-  .portrait{width:100%;height:auto;aspect-ratio:3/4;border-radius:18px}
-  #productionActu h3{font-size:2rem;margin-top:16px}
-  #productionActu p{font-size:1.15rem}
-
-  /* Distribution productionFilms */
-  .distribution{margin-bottom:24px}
-  #productionFilms{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
-  #productionFilms li{background:#1d1f26;border:1px solid #2a2e38;border-radius:18px;padding:16px;text-align:center;color:#b4b8c4}
-  #productionFilms h3{color:#fff;margin:10px 0 4px}
-  #productionFilms strong{color:var(--bleu)}
-  .portrait{display:block;width:96px;height:96px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#1b3566,#05070d) center/cover}
-  #productionFilms h3{font-size:1.5rem;font-weight:800;line-height:1.2}
-  #productionFilms p{font-size:.9rem}
-  /* Distribution sans cadre */
-  .distribution h2{color:#fff}
-  #productionFilms li{background:none;border:0;border-radius:0;padding:8px}
-  /* Distribution en grand */
-  .distribution{padding:24px 0 48px}
-  .distribution h2{font-size:2.6rem;margin-bottom:28px}
-  #productionFilms{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
-  .portrait{width:100%;height:auto;aspect-ratio:3/4;border-radius:18px}
-  #productionFilms h3{font-size:2rem;margin-top:16px}
-  #productionFilms p{font-size:1.15rem}
+  /* PETITES FICHES DES ÉQUIPES DE PRODUCTION */
+  .equipe-production ul {list-style: none;padding: 0;margin: 20px 0 35px;display: grid;grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));gap: 18px;}
+  .equipe-production li {text-align: center;padding: 8px;background: none;border: none;}
+  .equipe-production .portrait-production {display: block;width: 65px;height: 65px;margin: 0 auto 9px;border-radius: 50%;background: linear-gradient(135deg, #1b3566, #05070d)  center / cover no-repeat;}
+  .equipe-production h3 {color: #fff;font-size: .9rem;font-weight: 700;line-height: 1.3;margin: 5px 0;}
+  .equipe-production p {color: #aeb8ca;font-size: .72rem;line-height: 1.4;margin: 0;}
+  .equipe-production strong {color: var(--bleu);font-weight: 500;}
+  @media (max-width: 600px) {.equipe-production ul {grid-template-columns: repeat(2, minmax(0, 1fr));gap: 12px;}.equipe-production .portrait-production {width: 58px;height: 58px;}}
 </style>
 </head>
 <body>
@@ -88,11 +57,14 @@
 <section class="projet">
   <h2>Deux branches, deux direction jeunesse audiovisuelle</h2>
   <p>Les deux branches du projet PIAJTV est dirigé par des jeunes qui propose des idées de réalisations notamment des reportages, des interviews (du côté de la branche PIAJTV: l'actu pour la jeunesse) et des court-métrages, des séries (du côté de la branche PIAJTV FILMS.</p>
-    <div class="distribution">
+    <!-- ÉQUIPE PRODUCTION ACTU -->
+    <div class="distribution equipe-production">
       <h3>L’équipe de direction de la branche</h3>
       <ul id="productionActu"></ul>
     </div>
-    <div class="distribution">
+
+    <!-- ÉQUIPE PRODUCTION FILMS -->
+    <div class="distribution equipe-production">
       <h3 class="films-branche">L’équipe de direction de la branche</h3>
       <ul id="productionFilms"></ul>
     </div>
@@ -118,38 +90,52 @@ document.getElementById('acteurs').replaceChildren(...equipes.direction.map(m =>
 }));
 </script>
 <script>
-  // La distribution : mets le vrai nom de chaque acteur dans "acteur"
-// photo : ex. "images/acteur1.jpg" (facultatif)
+
 const productionActu = [
-  { nom: "Rémi DEVOUASSOUX", role: "Directeur de branche PIAJTV: l'actu pour la jeunesse", photo: "piajtv/Rémi.png" },
-  { nom: "Léontine MOREAU", role: "Directrice de l'information", photo: "piajtv/Léontine.png" },
-  { nom: "Tom BAÏADA", role: "Directeur des programmes d'information", photo: "piajtv/Tom.png" },
-  { nom: "", role: "", photo: "" },
+  {nom: "Rémi DEVOUASSOUX",role: "Directeur de branche",photo: "piajtv/Rémi.png"},
+  {nom: "Léontine MOREAU",role: "Directrice de l'information",photo: "piajtv/Léontine.png"},
+  {nom: "Tom BAÏADA",role: "Directeur des programmes",photo: "piajtv/Tom.png"}
 ];
 
-document.getElementById('productionActu').replaceChildren(...productionActu.map(p => {
-  const fiche = document.createElement('li');
-  fiche.innerHTML = `<span class="portrait"></span><h3>${p.nom}</h3><p><strong>${p.role}</strong></p>`;
-  if (p.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${p.photo}")`;
-  return fiche;
-}));
-</script>
-<script>
-  // La distribution : mets le vrai nom de chaque acteur dans "acteur"
-// photo : ex. "images/acteur1.jpg" (facultatif)
 const productionFilms = [
-  { nom: "Ennio ARIZZI", role: "Directeur de branche PIAJTV FILMS", photo: "piajtv/Ennio.png" },
-  { nom: "Cem YILDIZ", role: "Directeur de projets audiovisuels", photo: "piajtv/Cem.png" },
-  { nom: "", role: "", photo: "" },
-  { nom: "", role: "", photo: "" },
+  {nom: "Ennio ARIZZI",role: "Directeur de branche",photo: "piajtv/Ennio.png"},
+  {nom: "Cem YILDIZ",role: "Directeur de projets audiovisuels",photo: "piajtv/Cem.png"}
 ];
 
-document.getElementById('productionFilms').replaceChildren(...productionFilms.map(p => {
-  const fiche = document.createElement('li');
-  fiche.innerHTML = `<span class="portrait"></span><h3>${p.nom}</h3><p><strong>${p.role}</strong></p>`;
-  if (p.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${p.photo}")`;
-  return fiche;
-}));
+function afficherProduction(id, membres) {
+  const liste = document.getElementById(id);
+
+  liste.replaceChildren(
+    ...membres.map(personne => {
+      const fiche = document.createElement("li");
+
+      const portrait = document.createElement("span");
+      portrait.className = "portrait-production";
+
+      if (personne.photo) {
+        portrait.style.backgroundImage =
+          `url("${personne.photo}")`;
+      }
+
+      const nom = document.createElement("h3");
+      nom.textContent = personne.nom;
+
+      const fonction = document.createElement("p");
+      const role = document.createElement("strong");
+      role.textContent = personne.role;
+
+      fonction.appendChild(role);
+
+      fiche.append(portrait, nom, fonction);
+
+      return fiche;
+    })
+  );
+}
+
+afficherProduction("productionActu", productionActu);
+afficherProduction("productionFilms", productionFilms);
+
 </script>
 </body>
 </html>
