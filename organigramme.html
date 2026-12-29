@@ -73,50 +73,54 @@ const equipes = {
     { nom: "Yannick ROMERO", statut: "Responsable de production de PIAJTV", service: "Coordinateur jeunesse", photo: "piajtv/Yannick.png" },
     { nom: "Moez JADLAOUI", statut: "Superviseur de production de PIAJTV", service: "Directeur jeunesse", photo: "piajtv/Moez.png" },
     { nom: "Xavier FINI", statut: "Coordinateur de projets de PIAJTV", service: "Animateur jeunesse", photo: "piajtv/Xavier.png" }
-  ]
-};
-
-document.getElementById('acteurs').replaceChildren(...equipes.direction.map(m => {
-  const fiche = document.createElement('li');
-  fiche.innerHTML = `<span class="portrait"></span><h3>${m.nom}</h3><p><strong>${m.statut}</strong></p><p>${m.service}</p>`;
-  if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
-  return fiche;
-}));
-</script>
-<script>
-// statut : le rôle dans PIAJTV ; service : la fonction au service jeunesse
-// photo : facultative, ex. "equipe/prenom.png"
-const equipes = {
-  direction: [
+  ],
+  productionActu: [
     { nom: "Rémi DEVOUASSOUX", statut: "Directeur de branche PIAJTV: l'actu pour la jeunesse", service: "", photo: "piajtv/Rémi.png" },
     { nom: "Léontine MOREAU", statut: "Directrice de l'information", service: "", photo: "piajtv/Léontine.png" },
     { nom: "Tom BAÏADA", statut: "Directeur des programmes d'information", service: "", photo: "piajtv/Tom.png" },
-  ]
-};
-
-document.getElementById('productionActu').replaceChildren(...equipes.direction.map(m => {
-  const fiche = document.createElement('li');
-  fiche.innerHTML = `<span class="portrait"></span><h3>${m.nom}</h3><p><strong>${m.statut}</strong></p><p>${m.service}</p>`;
-  if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
-  return fiche;
-}));
-</script>
-<script>
-// statut : le rôle dans PIAJTV ; service : la fonction au service jeunesse
-// photo : facultative, ex. "equipe/prenom.png"
-const equipes = {
-  direction: [
+  ],
+  productionFilms: [
     { nom: "Ennio ARIZZI", statut: "Directeur de branche PIAJTV FILMS", service: "", photo: "piajtv/Ennio.png" },
     { nom: "Cem YILDIZ", statut: "Directeur de projets audiovisuels", service: "", photo: "piajtv/Cem.png" },
   ]
 };
 
-document.getElementById('productionFilms').replaceChildren(...equipes.direction.map(m => {
-  const fiche = document.createElement('li');
-  fiche.innerHTML = `<span class="portrait"></span><h3>${m.nom}</h3><p><strong>${m.statut}</strong></p><p>${m.service}</p>`;
-  if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
-  return fiche;
-}));
-</script>-
+//document.getElementById('acteurs').replaceChildren(...equipes.direction.map(m => {
+//  const fiche = document.createElement('li');
+//  fiche.innerHTML = `<span class="portrait"></span><h3>${m.nom}</h3><p><strong>${m.statut}</strong></p><p>${m.service}</p>`;
+//  if (m.photo) fiche.querySelector('.portrait').style.backgroundImage = `url("${m.photo}")`;
+//  return fiche;
+//}));
+
+function afficherEquipe(id, membres) {
+  const liste = document.getElementById(id);
+
+  if (!liste) return;
+
+  liste.replaceChildren(...membres.map(m => {
+    const fiche = document.createElement('li');
+
+    fiche.innerHTML = `
+      <span class="portrait"></span>
+      <h3>${m.nom}</h3>
+      <p><strong>${m.statut}</strong></p>
+      <p>${m.service}</p>
+    `;
+
+    if (m.photo) {
+      fiche.querySelector('.portrait').style.backgroundImage =
+        `url("${m.photo}")`;
+    }
+
+    return fiche;
+  }));
+}
+
+afficherEquipe('acteurs', equipes.direction);
+
+afficherEquipe('productionActu', equipes.productionActu);
+
+afficherEquipe('productionFilms', equipes.productionFilms);
+</script>
 </body>
 </html>
