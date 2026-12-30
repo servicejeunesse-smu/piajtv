@@ -168,5 +168,40 @@ document.getElementById('direct').addEventListener('playing', () => { document.g
   }, 1000);
 })();
 </script>
+<script>
+  <script>
+// Alternance des logos à l'antenne
+(() => {
+  // ===== À RÉGLER : duree = temps d'affichage en secondes =====
+  const LOGOS = [
+    { image: 'logo-direct.png',  alt: 'Service jeunesse de Saint-Martin-d’Uriage', duree: 90 },
+    { image: 'logo-direct2.png', alt: 'PIAJTV',                                    duree: 180 },
+  ];
+  const FONDU = 0.5; // durée du fondu entre les deux, en secondes
+
+  const logo = document.querySelector('.logo-antenne');
+  logo.style.transition = `opacity ${FONDU}s`;
+  LOGOS.forEach(l => new Image().src = l.image); // préchargement
+  let actuel = 0;
+
+  function alterner() {
+    // calé sur l'horloge : tous les visiteurs voient le même logo au même moment
+    const t = (Date.now() / 1000) % (LOGOS[0].duree + LOGOS[1].duree);
+    const voulu = t < LOGOS[0].duree ? 0 : 1;
+    if (voulu === actuel) return;
+    actuel = voulu;
+    logo.style.opacity = 0;
+    setTimeout(() => {
+      logo.src = LOGOS[voulu].image;
+      logo.alt = LOGOS[voulu].alt;
+      logo.style.opacity = 1;
+    }, FONDU * 1000);
+  }
+
+  alterner();
+  setInterval(alterner, 500);
+})();
+</script>
+</script>
 </body>
 </html>
