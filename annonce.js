@@ -1,4 +1,6 @@
 // Bandeau « À suivre » : image et titre du prochain programme, à gauche du logo
+// Facultatif, dans direct.js : bandeau: "bandeaux/monbandeau.png" sur une ligne du PROGRAMME
+// remplace le fond bleu (et masque l'image) quand CE programme est annoncé.
 (() => {
   const AVANT_LA_FIN = 20; // le bandeau entre 5 s avant la fin…
   const SORTIE = 5;       // …et repart 1 s avant la fin
@@ -47,13 +49,27 @@
   const image = panneau.querySelector('img');
 
   // images chargées à l'avance pour être prêtes à l'entrée du bandeau
-  PROGRAMME.forEach(p => { if (p.image) new Image().src = p.image; });
+  const bandeaux = new Map();
+  PROGRAMME.forEach(p => {
+    if (p.image) new Image().src = p.image;
+    if (p.bandeau) {
+      const img = new Image();
+      img.src = p.bandeau;
+      bandeaux.set(p.bandeau, img);
+    }
+  });
 
   function remplir(suivant) {
     const fiche = PROGRAMME.find(p => p.lien === suivant.lien);
     titre.textContent = fiche?.titre || 'Programme suivant';
-    image.hidden = !fiche?.image;
-    if (fiche?.image) image.src = fiche.image;
+
+    // bandeau personnalisé, seulement s'il est défini et bien chargé
+    const perso = bandeaux.get(fiche?.bandeau)?.naturalWidth > 0;
+    panneau.style.background = perso ? `url("${fiche.bandeau}") center / cover no-repeat` : '';
+
+    image.hidden = perso || !fiche?.image;
+    if (!image.hidden) image.src = fiche.image;
+
     // un titre long est réduit jusqu'à tenir sur deux lignes
     let taille = 1.5;
     titre.style.fontSize = taille + 'cqw';
