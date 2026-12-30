@@ -106,7 +106,11 @@ function habiller(visible) {
   const source = videoNeutre(numero);
   if (neutre.getAttribute('src') !== source) neutre.src = source;
   neutre.hidden = false;
-  if (neutre.paused) neutre.play().catch(() => {});
+  neutre.muted = video.muted; // même réglage du son que le direct
+  if (neutre.paused) neutre.play().catch(() => {
+  neutre.muted = true; // son refusé par le navigateur : lecture en muet
+  neutre.play().catch(() => {});
+});
 }
 
 // Ce qui doit être à l'antenne à cet instant précis
